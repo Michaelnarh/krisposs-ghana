@@ -15,7 +15,7 @@ services:
       - key: APP_KEY
         sync: false # you’ll set this manually in Render dashboard
       - key: APP_URL
-        value: https://laravel-vue-app.onrender.com
+        value: https://krisposs-ghana.onrender.com
 
       # Optional extras (uncomment and adjust as needed)
       # - key: LOG_CHANNEL
