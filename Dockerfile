@@ -1,66 +1,41 @@
-# ===========================
-# 1️⃣ Build Frontend Assets
-# ===========================
+# ==================================
+# Stage 1 — Build Frontend (Vite)
+# ==================================
 FROM node:20-alpine AS build-frontend
-
 WORKDIR /app
-COPY package*.json vite.config.* ./
-COPY resources ./resources
 
-RUN npm i && npm run build
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
 
-
-# ===========================
-# 2️⃣ Build Backend (Laravel)
-# ===========================
-FROM php:8.2-fpm-alpine AS backend
-
-# Install needed libraries and PHP extensions
-RUN apk add --no-cache bash git unzip icu-dev libpng-dev libjpeg-turbo-dev libwebp-dev libzip-dev oniguruma-dev \
-    && docker-php-ext-configure gd --with-jpeg --with-webp \
-    && docker-php-ext-install pdo pdo_mysql gd zip intl mbstring
-
-# Set working directory
+# ==================================
+# Stage 2 — Laravel + PHP Runtime
+# ==================================
+FROM php:8.2-fpm-alpine AS app
 WORKDIR /var/www/html
 
-# Copy Composer
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+# Install dependencies and PHP extensions
+RUN apk add --no-cache bash git curl zip unzip libpng-dev oniguruma-dev libxml2-dev icu-dev \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd intl
 
 # Copy app files
 COPY . .
+
+# Copy built frontend assets
 COPY --from=build-frontend /app/public ./public
 
+# Install composer
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
 # Install dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+RUN composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev
 
-# Cache configs and optimize
-RUN php artisan config:cache && php artisan route:cache && php artisan view:cache
+# Fix permissions
+RUN chmod -R 775 storage bootstrap/cache && chown -R www-data:www-data storage bootstrap/cache
 
-# Fix permissions for storage and cache folders
-RUN chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+# Cache Laravel config
+RUN php artisan config:cache && php artisan route:cache
 
-USER www-data
-
-
-# ===========================
-# 3️⃣ Production - Nginx + PHP-FPM
-# ===========================
-FROM nginx:1.27-alpine AS production
-
-# Install PHP (FPM) to run alongside Nginx
-RUN apk add --no-cache php82 php82-fpm php82-mysqli php82-pdo_mysql php82-opcache php82-session
-
-# Copy Nginx config
-COPY .render/nginx.conf /etc/nginx/conf.d/default.conf
-
-# Copy Laravel app
-COPY --from=backend /var/www/html /var/www/html
-
-WORKDIR /var/www/html
-
-# Expose HTTP port
-EXPOSE 80
-
-# Start Nginx + PHP-FPM
-CMD ["/bin/sh", "-c", "php-fpm82 -D && nginx -g 'daemon off;'"]
+EXPOSE 8000
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
