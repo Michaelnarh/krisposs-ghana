@@ -1,74 +1,41 @@
 import { defineConfig } from "vite";
 import laravel from "laravel-vite-plugin";
 import vue from "@vitejs/plugin-vue";
-import { fileURLToPath } from "node:url";
-import path from "path";
 
-export default defineConfig({
+// Recommended Vite config for Laravel + Vue (Render/Prod Safe)
+export default defineConfig(({ command }) => ({
     plugins: [
         laravel({
             input: ["resources/css/app.css", "resources/js/app.js"],
-            refresh: [
-                "resources/views/**",
-                "app/Http/Controllers/**",
-                "routes/**",
-            ],
+            refresh: true,
         }),
-        vue({
-            template: {
-                transformAssetUrls: {
-                    base: null,
-                    includeAbsolute: false,
-                },
-            },
-        }),
+        vue(),
     ],
-    resolve: {
-        alias: {
-            "@": path.resolve(__dirname, "resources/js"),
-            ziggy: fileURLToPath(
-                new URL(
-                    "vendor/tightenco/ziggy/dist/vue.es.js",
-                    import.meta.url
-                )
-            ),
-            vue: "vue/dist/vue.esm-bundler.js",
-        },
-        extensions: [".js", ".vue", ".json"],
-    },
+
+    // For local dev server (php artisan serve + npm run dev)
     server: {
-        host: "0.0.0.0",
+        host: "0.0.0.0", // allow connections from Docker
         port: 5173,
         strictPort: true,
         hmr: {
-            host: "localhost",
-        },
-        proxy: {
-            // Add your proxy configuration if needed
-        },
-        watch: {
-            usePolling: true,
+            host: "localhost", // or your LAN IP if testing on mobile
         },
     },
+
+    // Ensure build paths are correct for Render production
     build: {
-        manifest: true, // Enable Vite build manifest
+        outDir: "public/build",
+        manifest: true,
+        emptyOutDir: true,
         rollupOptions: {
-            output: {
-                entryFileNames: `assets/[name]-[hash].js`,
-                chunkFileNames: `assets/[name]-[hash].js`,
-                assetFileNames: (assetInfo) => {
-                    const info = assetInfo.name.split(".");
-                    const ext = info[info.length - 1];
-                    if (/\.(css|scss|sass|less|styl)$/.test(assetInfo.name)) {
-                        return `assets/[name]-[hash].${ext}`;
-                    }
-                    return `assets/[name]-[hash].${ext}`;
-                },
-            },
+            input: ["resources/css/app.css", "resources/js/app.js"],
         },
-        // Generate source maps for better debugging
-        sourcemap: process.env.NODE_ENV !== "production",
     },
-    // Clear screen on build
-    clearScreen: false,
-});
+
+    // Avoids issues with resolving Vue in Docker
+    resolve: {
+        alias: {
+            vue: "vue/dist/vue.esm-bundler.js",
+        },
+    },
+}));

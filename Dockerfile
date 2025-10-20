@@ -1,41 +1,53 @@
-# ==================================
-# Stage 1 — Build Frontend (Vite)
-# ==================================
-FROM node:20-alpine AS build-frontend
+# ------------------------------------------------------------
+# 1. Stage: Build Frontend Assets with Node
+# ------------------------------------------------------------
+FROM node:20-alpine AS frontend
+
 WORKDIR /app
 
+# Copy only files needed for building frontend
 COPY package*.json ./
 RUN npm install
+
+# Copy rest of the app and build Vite assets
 COPY . .
 RUN npm run build
 
-# ==================================
-# Stage 2 — Laravel + PHP Runtime
-# ==================================
-FROM php:8.2-fpm-alpine AS app
+# ------------------------------------------------------------
+# 2. Stage: Setup PHP + Composer + Apache
+# ------------------------------------------------------------
+FROM php:8.2-apache
+
+# Install required PHP extensions
+RUN apt-get update && apt-get install -y \
+    git zip unzip libpng-dev libjpeg-dev libfreetype6-dev oniguruma-dev libxml2-dev \
+    && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd
+
+# Enable Apache mod_rewrite
+RUN a2enmod rewrite
+
+# Copy Laravel app from builder
 WORKDIR /var/www/html
+COPY --from=frontend /app ./
 
-# Install dependencies and PHP extensions
-RUN apk add --no-cache bash git curl zip unzip libpng-dev oniguruma-dev libxml2-dev icu-dev \
-    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd intl
+# Install Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Copy app files
-COPY . .
+# Install PHP dependencies
+RUN composer install --no-dev --optimize-autoloader
 
-# Copy built frontend assets
-COPY --from=build-frontend /app/public ./public
+# Copy built frontend assets into Laravel public directory (just in case)
+RUN cp -r /var/www/html/public/build /var/www/html/public/build || true
 
-# Install composer
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+# Set proper permissions for storage and bootstrap/cache
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Install dependencies
-RUN composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev
-
-# Fix permissions
-RUN chmod -R 775 storage bootstrap/cache && chown -R www-data:www-data storage bootstrap/cache
-
-# Cache Laravel config
-RUN php artisan config:cache && php artisan route:cache
-
+# Expose web port
 EXPOSE 8000
+
+# Set environment variables for Laravel
+ENV APP_ENV=production
+ENV APP_DEBUG=false
+
+# Run Laravel with built-in PHP server
 CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]

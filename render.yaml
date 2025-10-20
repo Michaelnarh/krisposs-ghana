@@ -2,17 +2,21 @@ services:
   - type: web
     name: laravel-vue-app
     env: docker
-    plan: starter
-    region: frankfurt
+    plan: free
     dockerfilePath: ./Dockerfile
-    autoDeploy: true
-
     envVars:
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
         value: false
       - key: APP_KEY
-        sync: false
-      - key: APP_URL
-        value: https://krisposs-ghana.onrender.com
+        generateValue: true
+      # Optional (set manually in Render dashboard or here)
+      # - key: APP_URL
+      #   value: https://your-app-name.onrender.com
+      # - key: DB_CONNECTION
+      #   value: sqlite
+      # - key: DB_DATABASE
+      #   value: /var/www/html/database/database.sqlite
+    autoDeploy: true
+    healthCheckPath: /
