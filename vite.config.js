@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import laravel from "laravel-vite-plugin";
 import vue from "@vitejs/plugin-vue";
+import path from "path";
 
-// Recommended Vite config for Laravel + Vue (Render/Prod Safe)
 export default defineConfig(({ command }) => ({
     plugins: [
         laravel({
@@ -12,17 +12,24 @@ export default defineConfig(({ command }) => ({
         vue(),
     ],
 
-    // For local dev server (php artisan serve + npm run dev)
+    // ✅ Local dev server configuration (Laravel + Docker + public/)
     server: {
-        host: "0.0.0.0", // allow connections from Docker
+        host: "0.0.0.0", // allow access from container or LAN
         port: 5173,
         strictPort: true,
         hmr: {
-            host: "localhost", // or your LAN IP if testing on mobile
+            host: "localhost", // or your machine IP if testing on LAN/mobile
+        },
+        // 👇 allow Vite to serve assets from Laravel's public folder
+        fs: {
+            allow: [
+                path.resolve(__dirname, "public"),
+                path.resolve(__dirname, "resources"),
+            ],
         },
     },
 
-    // Ensure build paths are correct for Render production
+    // ✅ Production build for Render
     build: {
         outDir: "public/build",
         manifest: true,
@@ -32,10 +39,14 @@ export default defineConfig(({ command }) => ({
         },
     },
 
-    // Avoids issues with resolving Vue in Docker
+    // ✅ Resolve aliases
     resolve: {
         alias: {
+            "@": "/resources/js",
             vue: "vue/dist/vue.esm-bundler.js",
         },
     },
+
+    // ✅ Public directory explicitly set (optional but safe)
+    publicDir: "public",
 }));
