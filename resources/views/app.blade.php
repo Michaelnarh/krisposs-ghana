@@ -12,7 +12,7 @@
 
         <!-- Scripts -->
           <!-- Force HTTPS for Vite -->
-        <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+        {{-- <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"> --}}
     
         @routes
         @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])

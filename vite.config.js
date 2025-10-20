@@ -1,14 +1,19 @@
-import { defineConfig } from 'vite';
-import laravel from 'laravel-vite-plugin';
-import vue from '@vitejs/plugin-vue';
+import { defineConfig } from "vite";
+import laravel from "laravel-vite-plugin";
+import vue from "@vitejs/plugin-vue";
+import { fileURLToPath } from "node:url";
+import path from "path";
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: 'resources/js/app.js',
-            refresh: true,
+            input: ["resources/css/app.css", "resources/js/app.js"],
+            refresh: [
+                "resources/views/**",
+                "app/Http/Controllers/**",
+                "routes/**",
+            ],
         }),
-        
         vue({
             template: {
                 transformAssetUrls: {
@@ -18,21 +23,52 @@ export default defineConfig({
             },
         }),
     ],
-  server: {
-    host: '0.0.0.0',
-    port: 5173,
-    https: true,
-    cors: {
-      origin: 'https://zzn2158r-8000.uks1.devtunnels.ms',
-      credentials: true
+    resolve: {
+        alias: {
+            "@": path.resolve(__dirname, "resources/js"),
+            ziggy: fileURLToPath(
+                new URL(
+                    "vendor/tightenco/ziggy/dist/vue.es.js",
+                    import.meta.url
+                )
+            ),
+            vue: "vue/dist/vue.esm-bundler.js",
+        },
+        extensions: [".js", ".vue", ".json"],
     },
-    hmr: {
-      host: 'zzn2158r-5173.uks1.devtunnels.ms',
-      protocol: 'wss'
+    server: {
+        host: "0.0.0.0",
+        port: 5173,
+        strictPort: true,
+        hmr: {
+            host: "localhost",
+        },
+        proxy: {
+            // Add your proxy configuration if needed
+        },
+        watch: {
+            usePolling: true,
+        },
     },
-    // Add strict port binding
-    strictPort: true,
-  },
-  // Ensure base path is correct
-  base: '/',
+    build: {
+        manifest: true, // Enable Vite build manifest
+        rollupOptions: {
+            output: {
+                entryFileNames: `assets/[name]-[hash].js`,
+                chunkFileNames: `assets/[name]-[hash].js`,
+                assetFileNames: (assetInfo) => {
+                    const info = assetInfo.name.split(".");
+                    const ext = info[info.length - 1];
+                    if (/\.(css|scss|sass|less|styl)$/.test(assetInfo.name)) {
+                        return `assets/[name]-[hash].${ext}`;
+                    }
+                    return `assets/[name]-[hash].${ext}`;
+                },
+            },
+        },
+        // Generate source maps for better debugging
+        sourcemap: process.env.NODE_ENV !== "production",
+    },
+    // Clear screen on build
+    clearScreen: false,
 });

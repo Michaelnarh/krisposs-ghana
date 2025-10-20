@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: laravel-vue-app
+    env: docker
+    plan: starter # change to 'starter' / 'standard' / 'pro' as needed
+    region: frankfurt # or your preferred Render region
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        sync: false # you’ll set this manually in Render dashboard
+      - key: APP_URL
+        value: https://laravel-vue-app.onrender.com
+
+      # Optional extras (uncomment and adjust as needed)
+      # - key: LOG_CHANNEL
+      #   value: stack
+      # - key: SESSION_DRIVER
+      #   value: file
+      # - key: CACHE_DRIVER
+      #   value: file
+      # - key: QUEUE_CONNECTION
+      #   value: sync
+
+    # Optional health check (helps Render know when your app is ready)
+    healthCheckPath: /
