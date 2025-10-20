@@ -1,7 +1,7 @@
 # ===========================
 # 1️⃣ Build Frontend Assets
 # ===========================
-FROM node:18-alpine AS build-frontend
+FROM node:20-alpine AS build-frontend
 
 # Set working directory
 WORKDIR /app
@@ -11,12 +11,12 @@ COPY package*.json vite.config.* ./
 COPY resources ./resources
 
 # Install and build
-RUN npm ci && npm run build
+RUN  npm run build
 
 # ===========================
 # 2️⃣ Build Backend (Laravel)
 # ===========================
-FROM php:8.3-fpm-alpine AS backend
+FROM php:8.2-fpm-alpine AS backend
 
 # Install system dependencies
 RUN apk add --no-cache bash git unzip libpng-dev libjpeg-turbo-dev libwebp-dev libzip-dev icu-dev oniguruma-dev \
