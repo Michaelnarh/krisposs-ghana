@@ -15,21 +15,32 @@ RUN npm i && npm run build
 # ===========================
 FROM php:8.2-fpm-alpine AS backend
 
+# Install needed libraries and PHP extensions
 RUN apk add --no-cache bash git unzip icu-dev libpng-dev libjpeg-turbo-dev libwebp-dev libzip-dev oniguruma-dev \
     && docker-php-ext-configure gd --with-jpeg --with-webp \
     && docker-php-ext-install pdo pdo_mysql gd zip intl mbstring
 
+# Set working directory
 WORKDIR /var/www/html
+
+# Copy Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Copy app files
 COPY . .
 COPY --from=build-frontend /app/public ./public
 
+# Install dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+# Cache configs and optimize
 RUN php artisan config:cache && php artisan route:cache && php artisan view:cache
 
-# ✅ Fix permissions for Laravel logs/cache
+# Fix permissions for storage and cache folders
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
+
+USER www-data
 
 
 # ===========================
