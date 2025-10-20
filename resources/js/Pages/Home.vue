@@ -55,7 +55,39 @@
         />
       </div>
     </div>  -->
-        <HeroSlider :slides="sliderItems" :intervalTime="5000" />
+
+        <div class="px-8 mb-5">
+            <div class="relative h-full md:h-96">
+                <div class="absolute inset-0">
+                    <img
+                        class="w-full h-full object-cover rounded-2xl object-top"
+                        src="/assets/img/banner1.jpg"
+                        alt="School Supplies"
+                        style="height: 430px"
+                    />
+                    <div
+                        class="absolute inset-0 mix-blend-multiply"
+                        aria-hidden="true"
+                    ></div>
+                </div>
+                <div
+                    class="relative max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8"
+                >
+                    <div class="max-w-3xl">
+                        <h1
+                            class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+                        >
+                            Grow with Us
+                        </h1>
+                        <p class="mt-6 text-xl text-primary-100 max-w-3xl">
+                            Three decades of impact. Advancing health & changing
+                            lives.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <HeroSlider :slides="sliderItems" :intervalTime="5000" /> -->
 
         <!-- product list section -->
         <section class="py-12 px-6 md:px-12 bg-white">
