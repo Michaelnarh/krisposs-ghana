@@ -13,15 +13,17 @@ COPY resources ./resources
 # Install and build
 RUN npm i && npm run build
 
+
 # ===========================
 # 2️⃣ Build Backend (Laravel)
 # ===========================
 FROM php:8.2-fpm-alpine AS backend
 
 # Install system dependencies
-RUN apk add --no-cache bash git unzip libpng-dev libjpeg-turbo-dev libwebp-dev libzip-dev icu-dev oniguruma-dev \
+RUN apk add --no-cache \
+    bash git unzip curl icu-dev libpng-dev libjpeg-turbo-dev libwebp-dev libzip-dev oniguruma-dev \
     && docker-php-ext-configure gd --with-jpeg --with-webp \
-    && docker-php-ext-install pdo pdo_mysql gd zip intl
+    && docker-php-ext-install pdo pdo_mysql gd zip intl opcache
 
 # Set working directory
 WORKDIR /var/www/html
@@ -29,34 +31,25 @@ WORKDIR /var/www/html
 # Copy composer from official image
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Copy backend files
+# Copy Laravel backend files
 COPY . .
 
 # Copy built frontend assets from first stage
 COPY --from=build-frontend /app/public ./public
 
-# Install dependencies
+# Install PHP dependencies (no dev, optimized)
 RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-# Cache Laravel bootstrap/config
-RUN php artisan config:cache && php artisan route:cache && php artisan view:cache
+# Cache Laravel configuration, routes, and views
+RUN php artisan config:cache && \
+    php artisan route:cache && \
+    php artisan view:cache
 
-# Set proper permissions
+# Set correct permissions for Laravel writable directories
 RUN chown -R www-data:www-data storage bootstrap/cache
 
-# ===========================
-# 3️⃣ Setup Nginx + PHP-FPM
-# ===========================
-FROM nginx:1.27-alpine AS production
+# Expose PHP-FPM port
+EXPOSE 9000
 
-# Copy Nginx config
-COPY .render/nginx.conf /etc/nginx/conf.d/default.conf
-
-# Copy built app from backend stage
-COPY --from=backend /var/www/html /var/www/html
-
-# Expose port 80
-EXPOSE 80
-
-# Start Nginx and PHP-FPM together
-CMD ["/bin/sh", "-c", "php-fpm -D && nginx -g 'daemon off;'"]
+# Start PHP-FPM
+CMD ["php-fpm"]
