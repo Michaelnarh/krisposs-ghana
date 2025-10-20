@@ -11,7 +11,7 @@ COPY package*.json vite.config.* ./
 COPY resources ./resources
 
 # Install and build
-RUN npm ci --omit=dev && npm run build
+RUN npm ci && npm run build
 
 # ===========================
 # 2️⃣ Build Backend (Laravel)
