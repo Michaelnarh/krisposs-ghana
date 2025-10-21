@@ -8,9 +8,16 @@ export default defineConfig(({ command }) => ({
         laravel({
             input: ["resources/css/app.css", "resources/js/app.js"],
             refresh: true,
+            buildDirectory: "build",
         }),
         vue(),
     ],
+
+    build: {
+        manifest: true,
+        outDir: "public/build",
+        emptyOutDir: true,
+    },
 
     // ✅ Local dev server configuration (Laravel + Docker + public/)
     server: {

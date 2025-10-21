@@ -32,8 +32,15 @@ RUN a2enmod rewrite
 WORKDIR /var/www/html
 COPY --from=frontend /app ./
 
+
+# Copy the built frontend assets
+COPY --from=frontend /app/public/build ./public/build
+
+
+
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
 
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader
