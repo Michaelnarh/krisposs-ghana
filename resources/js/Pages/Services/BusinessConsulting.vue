@@ -6,7 +6,7 @@
                 <div class="absolute inset-0">
                     <img
                         class="w-full h-full object-cover opacity-50"
-                        src="/assets/img/img_03.png"
+                        src="@/assets/img/img_03.png"
                         alt="Business Consulting"
                     />
                     <div
@@ -284,7 +284,7 @@
                                     <div class="flex-shrink-0">
                                         <img
                                             class="h-12 w-12 rounded-full"
-                                            src="/assets/img/img_02.png"
+                                            src="@/assets/img/img_02.png"
                                             alt="Testimonial"
                                         />
                                     </div>

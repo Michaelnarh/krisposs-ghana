@@ -16,7 +16,7 @@
             <Link href="/" class="flex-shrink-0 flex items-center">
               <img
                 class="h-8 w-auto lg:h-10"
-                src="/assets/img/krisposs.png"
+                src="@/assets/img/krisposs.png"
                 alt="Krisposs Ghana Ltd"
               />
               <!-- <span class="ml-2 text-xl lg:text-2xl font-bold text-gray-900">Krisposs Ghana Ltd</span> -->
@@ -252,7 +252,7 @@
             <div class="flex items-center">
               <img
                 class="h-8 w-auto lg:h-10"
-                src="/assets/img/krisposs-white.png"
+                src="@/assets/img/krisposs-white.png"
                 alt="Krisposs Ghana Ltd"
               />
               <span class="ml-2 text-xl lg:text-2xl font-bold">Krisposs Ghana Ltd</span>

@@ -6,7 +6,7 @@
         <div class="absolute inset-0">
           <img
             class="w-full h-full object-cover object-top opacity-100"
-            src="/assets/img/banner1.jpg"
+            src="@/assets/img/banner1.jpg"
             alt="School Supplies"
           />
           <div class="absolute inset-0  mix-blend-multiply" aria-hidden="true"></div>
@@ -421,7 +421,7 @@ const products = ref([
     name: 'Exercise Books (Pack of 10)',
     category: 'stationery',
     price: 25.99,
-    imageSrc: '/assets/img/products/notebooks.jpg',
+    imageSrc: '@/assets/img/products/notebooks.jpg',
     imageAlt: 'Pack of exercise books',
     inStock: true,
     gradeLevel: ['basic', 'secondary']
@@ -431,7 +431,7 @@ const products = ref([
     name: 'Scientific Calculator',
     category: 'electronics',
     price: 89.99,
-    imageSrc: '/assets/img/products/calculator.jpg',
+    imageSrc: '@/assets/img/products/calculator.jpg',
     imageAlt: 'Scientific calculator',
     inStock: true,
     gradeLevel: ['secondary', 'tertiary']
@@ -441,7 +441,7 @@ const products = ref([
     name: 'Mathematics Textbook JHS',
     category: 'textbooks',
     price: 45.50,
-    imageSrc: '/assets/img/products/math-textbook.jpg',
+    imageSrc: '@/assets/img/products/math-textbook.jpg',
     imageAlt: 'Mathematics textbook',
     inStock: true,
     gradeLevel: ['basic']
@@ -451,7 +451,7 @@ const products = ref([
     name: 'School Uniform Set',
     category: 'uniforms',
     price: 120.00,
-    imageSrc: '/assets/img/products/uniform.jpg',
+    imageSrc: '@/assets/img/products/uniform.jpg',
     imageAlt: 'School uniform',
     inStock: true,
     gradeLevel: ['basic', 'secondary']
@@ -461,7 +461,7 @@ const products = ref([
     name: 'Football',
     category: 'sports',
     price: 65.00,
-    imageSrc: '/assets/img/products/football.jpg',
+    imageSrc: '@/assets/img/products/football.jpg',
     imageAlt: 'Football',
     inStock: true,
     gradeLevel: ['basic', 'secondary']
@@ -471,7 +471,7 @@ const products = ref([
     name: 'Colored Pencils Set',
     category: 'stationery',
     price: 15.75,
-    imageSrc: '/assets/img/products/colored-pencils.jpg',
+    imageSrc: '@/assets/img/products/colored-pencils.jpg',
     imageAlt: 'Colored pencils',
     inStock: true,
     gradeLevel: ['nursery', 'basic']
@@ -481,7 +481,7 @@ const products = ref([
     name: 'Geometry Set',
     category: 'stationery',
     price: 12.99,
-    imageSrc: '/assets/img/products/geometry-set.jpg',
+    imageSrc: '@/assets/img/products/geometry-set.jpg',
     imageAlt: 'Geometry set',
     inStock: true,
     gradeLevel: ['basic', 'secondary']
@@ -491,7 +491,7 @@ const products = ref([
     name: 'Backpack',
     category: 'uniforms',
     price: 85.00,
-    imageSrc: '/assets/img/products/backpack.jpg',
+    imageSrc: '@/assets/img/products/backpack.jpg',
     imageAlt: 'School backpack',
     inStock: true,
     gradeLevel: ['basic', 'secondary', 'tertiary']
@@ -501,7 +501,7 @@ const products = ref([
     name: 'English Literature Textbook',
     category: 'textbooks',
     price: 38.75,
-    imageSrc: '/assets/img/products/english-textbook.jpg',
+    imageSrc: '@/assets/img/products/english-textbook.jpg',
     imageAlt: 'English literature textbook',
     inStock: true,
     gradeLevel: ['secondary']

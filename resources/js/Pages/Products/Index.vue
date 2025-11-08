@@ -5,7 +5,7 @@
     <BannerSection
       title="Our Products"
       description="Quality products at affordable prices"
-      image="/assets/img/banner1.jpg"
+      image="@/assets/img/banner1.jpg"
     />
 
    <section class="py-16 px-6 md:px-12 bg-white text-center">
@@ -57,55 +57,55 @@ const products = [
     id: 1,
     code: "Art.1775",
     name: "Ladies Full Zip Hooded Jacket Manufacturer in...",
-    image: "/assets/img/img_01.png",
+    image: "@/assets/img/img_01.png",
   },
   {
     id: 2,
     code: "Art.1776",
     name: "Wholesale Men's Hoodie Sweatshirts Supplier...",
-    image: "/assets/img/img_02.png",
+    image: "@/assets/img/img_02.png",
   },
   {
     id: 3,
     code: "Art.9637",
     name: "Women Sweater Long Sleeve Hoodies from...",
-    image: "/assets/img/img_03.png",
+    image: "@/assets/img/img_03.png",
   },
   {
     id: 4,
     code: "Art.9638",
     name: "Womens Casual Workout Long Sleeve Crop Tops Zi...",
-    image: "/assets/img/img_04.png",
+    image: "@/assets/img/img_04.png",
   },
   {
     id: 5,
     code: "Art.9638",
     name: "Womens Casual Workout Long Sleeve Crop Tops Zi...",
-    image: "/assets/img/img_05.png",
+    image: "@/assets/img/img_05.png",
   },
   {
     id: 6,
     code: "Art.9638",
     name: "Womens Casual Workout Long Sleeve Crop Tops Zi...",
-    image: "/assets/img/img_06.png",
+    image: "@/assets/img/img_06.png",
   },
   {
     id: 7,
     code: "Art.9638",
     name: "Womens Casual Workout Long Sleeve Crop Tops Zi...",
-    image: "/assets/img/img_07.png",
+    image: "@/assets/img/img_07.png",
   },
   {
     id: 8,
     code: "Art.9638",
     name: "Womens Casual Workout Long Sleeve Crop Tops Zi...",
-    image: "/assets/img/img_08.png",
+    image: "@/assets/img/img_08.png",
   },
   {
     id: 9,
     code: "Art.9638",
     name: "Womens Casual Workout Long Sleeve Crop Tops Zi...",
-    image: "/assets/img/img_09.png",
+    image: "@/assets/img/img_09.png",
   },
 ];
 

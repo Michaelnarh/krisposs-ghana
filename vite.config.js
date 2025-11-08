@@ -13,12 +13,6 @@ export default defineConfig(({ command }) => ({
         vue(),
     ],
 
-    build: {
-        manifest: true,
-        outDir: "public/build",
-        emptyOutDir: true,
-    },
-
     // ✅ Local dev server configuration (Laravel + Docker + public/)
     server: {
         host: "0.0.0.0", // allow access from container or LAN
@@ -39,8 +33,8 @@ export default defineConfig(({ command }) => ({
     // ✅ Production build for Render
     build: {
         outDir: "public/build",
-        manifest: true,
         emptyOutDir: true,
+        manifest: "manifest.json",
         rollupOptions: {
             input: ["resources/css/app.css", "resources/js/app.js"],
         },
@@ -55,5 +49,5 @@ export default defineConfig(({ command }) => ({
     },
 
     // ✅ Public directory explicitly set (optional but safe)
-    publicDir: "public",
+    // publicDir: "public",
 }));

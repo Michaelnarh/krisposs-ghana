@@ -4,7 +4,7 @@
         <BannerSection
             title="Contact Us"
             description="We'd love to hear from you. Get in touch with our team today."
-            image="/assets/img/slide1.jpg"
+            image="@/assets/img/slide1.jpg"
         />
 
         <!-- Main Content -->

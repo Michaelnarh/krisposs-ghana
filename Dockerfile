@@ -5,58 +5,59 @@ FROM node:20-alpine AS frontend
 
 WORKDIR /app
 
-# Copy only files needed for building frontend
+# Copy package files and install dependencies
 COPY package*.json ./
-RUN npm install
+RUN npm ci --omit=dev
 
-# Copy rest of the app and build Vite assets
+# Copy all project files (for Vite build)
 COPY . .
+
+# Build the Vite assets
 RUN npm run build
+
 
 # ------------------------------------------------------------
 # 2. Stage: Setup PHP + Composer + Apache
 # ------------------------------------------------------------
 FROM php:8.2-apache
 
-# Install required PHP extensions
+# Install system dependencies & PHP extensions
 RUN apt-get update && apt-get install -y \
     git unzip zip curl libpng-dev libjpeg-dev libfreetype6-dev libonig-dev libxml2-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd \
+    && a2enmod rewrite \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Enable Apache mod_rewrite
-RUN a2enmod rewrite
-
-# Copy Laravel app from builder
+# Set the working directory
 WORKDIR /var/www/html
+
+# Copy Laravel app from build stage
 COPY --from=frontend /app ./
 
-
-# Copy the built frontend assets
+# Copy built Vite assets explicitly
 COPY --from=frontend /app/public/build ./public/build
-
-
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+# Install PHP dependencies (optimize for production)
+RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-# Install PHP dependencies
-RUN composer install --no-dev --optimize-autoloader
+# Ensure proper permissions
+RUN chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
-# Copy built frontend assets into Laravel public directory (just in case)
-RUN cp -r /var/www/html/public/build /var/www/html/public/build || true
+# Set Apache DocumentRoot to Laravel's public directory
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
 
-# Set proper permissions for storage and bootstrap/cache
-RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+# Expose Apache port
+EXPOSE 8080
 
-# Expose web port
-EXPOSE 8000
-
-# Set environment variables for Laravel
+# Environment variables for Laravel
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 
-# Run Laravel with built-in PHP server
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+# Start Apache in foreground
+CMD ["apache2-foreground"]

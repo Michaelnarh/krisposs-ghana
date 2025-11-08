@@ -5,7 +5,7 @@
             <div class="absolute inset-0">
                 <img
                     class="w-full h-full object-cover opacity-30"
-                    src="/assets/img/img_05.png"
+                    src="@/assets/img/img_05.png"
                     alt="Legal documents"
                 />
                 <div

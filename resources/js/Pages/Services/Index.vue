@@ -5,7 +5,7 @@
         <BannerSection
             title="Our Services"
             description="Comprehensive solutions tailored to meet your business and personal needs"
-            image="/assets/img/slider-1.jpg"
+            image="@/assets/img/slider-1.jpg"
         />
 
         <!-- Main Content -->
@@ -158,7 +158,7 @@
                             >
                                 <img
                                     class="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
-                                    src="/assets/img/img_03.png"
+                                    src="@/assets/img/img_03.png"
                                     alt="Business meeting"
                                 />
                             </div>
@@ -200,7 +200,7 @@
                     >
                         <img
                             class="transform translate-x-6 translate-y-6 rounded-md object-cover object-left-top sm:translate-x-16 lg:translate-y-20"
-                            src="/assets/img/img_04.png"
+                            src="@/assets/img/img_04.png"
                             alt="App screenshot"
                         />
                     </div>

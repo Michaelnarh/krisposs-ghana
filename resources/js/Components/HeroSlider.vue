@@ -8,7 +8,7 @@
       :class="currentSlide === index ? 'opacity-100' : 'opacity-0'"
     >
       <img
-        :src="slide.image ?? '/assets/img/hero-img.jpg'"
+        :src="slide.image ?? '@/assets/img/hero-img.jpg'"
         :alt="slide.title"
         class="w-full h-[90vh] object-cover"
       />

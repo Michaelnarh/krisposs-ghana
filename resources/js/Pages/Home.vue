@@ -61,7 +61,7 @@
                 <div class="absolute inset-0">
                     <img
                         class="w-full h-full object-cover rounded-2xl object-top"
-                        src="/assets/img/banner1.jpg"
+                        src="@/assets/img/banner1.jpg"
                         alt="School Supplies"
                         style="height: 430px"
                     />
@@ -114,7 +114,7 @@
                         </button>
                     </div>
                     <img
-                        src="/assets/img/img_05.png"
+                        src="@/assets/img/img_05.png"
                         alt="Floradish formula"
                         class="w-48 md:w-60 mt-6 md:mt-0"
                     />
@@ -141,7 +141,7 @@
                         </button>
                     </div>
                     <img
-                        src="/assets/img/img_05.png"
+                        src="@/assets/img/img_05.png"
                         alt="Lozaty lozenges"
                         class="w-48 md:w-60 mt-6 md:mt-0"
                     />
@@ -169,7 +169,7 @@
                         </button>
                     </div>
                     <img
-                        src="/assets/img/img_06.png"
+                        src="@/assets/img/img_06.png"
                         alt="Green Stress"
                         class="w-48 md:w-60 mt-6 md:mt-0"
                     />
@@ -477,7 +477,7 @@
                 <!-- CEO Image -->
                 <div class="flex justify-center">
                     <img
-                        src="/assets/img/team/sir_emma.jpg"
+                        src="@/assets/img/team/sir_emma.jpg"
                         alt="CEO of Krisposs Ghana"
                         class="rounded-xl shadow-lg w-full max-w-md object-cover"
                     />
@@ -605,7 +605,7 @@ const testimonials = ref([
 
 const sliderItems = [
     {
-        image: "/assets/img/slider-1.jpg",
+        image: "@/assets/img/slider-1.jpg",
         title: "Your Trusted Partner in Business Excellence",
         description:
             "Providing comprehensive business consulting, quality school supplies, and reliable paralegal services in Ghana.",
@@ -613,7 +613,7 @@ const sliderItems = [
         secondaryLink: { label: "Learn More", url: "/about" },
     },
     {
-        image: "/assets/img/slider-2.jpg",
+        image: "@/assets/img/slider-2.jpg",
         title: "Empowering Your Growth",
         description:
             "We help institutions and businesses scale through innovative solutions and dedicated support.",
