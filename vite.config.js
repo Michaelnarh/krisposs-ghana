@@ -24,7 +24,7 @@ export default defineConfig(({ command }) => ({
         // 👇 allow Vite to serve assets from Laravel's public folder
         fs: {
             allow: [
-                path.resolve(__dirname, "public"),
+                path.resolve(__dirname, "public"),zcx
                 path.resolve(__dirname, "resources"),
             ],
         },
