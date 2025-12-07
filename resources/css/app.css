@@ -201,6 +201,19 @@
     to { transform: rotate(360deg); }
 }
 
+@keyframes scroll-x {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-scroll-x {
+    animation: scroll-x 18s linear infinite;
+}
+
 .animate-spin-slow {
     animation: spin 3s linear infinite;
 }

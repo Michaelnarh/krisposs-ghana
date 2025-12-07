@@ -2,14 +2,17 @@
   <MainLayout title="School Supplies">
     <!-- Hero Section -->
     <div class="bg-primary-700">
-      <div class="relative h-64 md:h-96">
+      <div class="relative h-[430px]">
         <div class="absolute inset-0">
           <img
             class="w-full h-full object-cover object-top opacity-100"
             src="@/assets/img/banner1.jpg"
             alt="School Supplies"
           />
-          <div class="absolute inset-0  mix-blend-multiply" aria-hidden="true"></div>
+          <!-- <div class="absolute inset-0  mix-blend-multiply" aria-hidden="true"></div> -->
+          
+        <!-- DARK OVERLAY HERE -->
+        <div class="absolute inset-0 bg-black/50 rounded-2xl"></div>
         </div>
         <div class="relative max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8">
           <div class="max-w-3xl">

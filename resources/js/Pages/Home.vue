@@ -57,37 +57,103 @@
     </div>  -->
 
         <div class="px-8 mb-5">
-            <div class="relative h-full md:h-96">
-                <div class="absolute inset-0">
-                    <img
-                        class="w-full h-full object-cover rounded-2xl object-top"
-                        src="@/assets/img/banner1.jpg"
-                        alt="School Supplies"
-                        style="height: 430px"
-                    />
-                    <div
-                        class="absolute inset-0 mix-blend-multiply"
-                        aria-hidden="true"
-                    ></div>
-                </div>
-                <div
-                    class="relative max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8"
-                >
-                    <div class="max-w-3xl">
-                        <h1
-                            class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
-                        >
-                            Grow with Us
-                        </h1>
-                        <p class="mt-6 text-xl text-primary-100 max-w-3xl">
-                            Three decades of impact. Advancing health & changing
-                            lives.
-                        </p>
-                    </div>
-                </div>
-            </div>
+        <div class="relative h-[430px]">
+    <div class="absolute inset-0">
+        <img
+            class="w-full h-full object-cover rounded-2xl object-top"
+            src="@/assets/img/banner1.jpg"
+            alt="School Supplies"
+            style="height: 430px"
+        />
+
+        <!-- DARK OVERLAY HERE -->
+        <div class="absolute inset-0 bg-black/50 rounded-2xl"></div>
+    </div>
+
+    <div
+        class="relative max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8"
+    >
+        <div class="max-w-3xl">
+            <h1
+                class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+            >
+                Grow with Us
+            </h1>
+            <p class="mt-6 text-xl text-primary-100 max-w-3xl">
+                Three decades of impact. Advancing health & changing lives.
+            </p>
+        </div>
+    </div>
+</div>
+
         </div>
         <!-- <HeroSlider :slides="sliderItems" :intervalTime="5000" /> -->
+
+        <section class="py-12">
+    <h2 class="text-center text-xl md:text-2xl font-semibold mb-8">
+        Over 10 strategic school partnerships across the ghana (and still counting)
+    </h2>
+
+    <div class="overflow-hidden relative">
+        <div class="flex gap-6 animate-scroll-x">
+            <img
+                src="@/assets/img/schools/Royal_Charisma.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+      
+            <img
+                src="@/assets/img/schools/St_Patrick_High_School.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+                        <img
+                src="@/assets/img/schools/Young_Executive_School.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+           
+            <img
+                src="@/assets/img/schools/Panel_Education.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+            <img
+                src="@/assets/img/schools/Golden_Spring_School.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+            <img
+                src="@/assets/img/schools/Continous_Praise.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+            <img
+                src="@/assets/img/schools/Abofu_Presby_School.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+
+            <!-- Add more images as needed -->
+                    <img
+                src="@/assets/img/schools/Royal_Charisma.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+      
+            <img
+                src="@/assets/img/schools/St_Patrick_High_School.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+                        <img
+                src="@/assets/img/schools/Young_Executive_School.png"
+                class="h-24 mx-6 object-contain"
+                alt="Partners"
+            />
+        </div>
+    </div>
+</section>
 
         <!-- product list section -->
         <section class="py-12 px-6 md:px-12 bg-white">
@@ -592,13 +658,13 @@ const testimonials = ref([
     {
         quote: "The school supplies we received were of exceptional quality and delivered on time. Highly recommended for educational institutions.",
         name: "Jane Smith",
-        position: "Principal, XYZ School",
+        position: "Principal, Golden Spring School",
         initials: "JS",
     },
     {
         quote: "Professional and reliable paralegal services. They made the document preparation process smooth and stress-free.",
         name: "Michael Brown",
-        position: "Small Business Owner",
+        position: "Head Teacher, Young Executive School",
         initials: "MB",
     },
 ]);

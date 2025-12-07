@@ -5,7 +5,7 @@
         <BannerSection
             title="Our Story"
             description="Empowering businesses and individuals in Ghana through expert consulting, quality school supplies, and reliable paralegal services."
-            image="@/assets/img/slider-1.jpg"
+            image="/assets/img/slider-1.jpg"
         />
 
         <!-- Our Story -->
@@ -334,7 +334,7 @@ const team = [
         name: "Emmnanuel Agmortey",
         role: "CEO & Founder",
         bio: "Emmnanuel Agmortey has over 15 years of experience in business consulting and has helped numerous companies achieve their strategic goals.",
-        image: "@/assets/img/team/sir_emma.jpg",
+        image: "/assets/img/team/sir_emma.jpg",
         icon: BriefcaseIcon,
         social: [
             {
@@ -353,7 +353,7 @@ const team = [
         name: "Mercy Koomson",
         role: "Head of School Supplies",
         bio: "Mercy Koomson is passionate about education and has been instrumental in sourcing high-quality school supplies for institutions across Ghana.",
-        image: "@/assets/img/team/team4.jpg",
+        image: "/assets/img/team/team4.jpg",
         icon: AcademicCapIcon,
         social: [
             {
@@ -369,10 +369,10 @@ const team = [
         ],
     },
     {
-        name: "Michael Nartey",
+        name: "Dennis Nartey",
         role: "Lead Paralegal Consultant",
-        bio: "Michael Nartey is a paralegal consultant with over 10 years of experience in providing legal services to businesses and individuals.",
-        image: "@/assets/img/team/team3.jpg",
+        bio: "Dennis Nartey is a paralegal consultant with over 10 years of experience in providing legal services to businesses and individuals.",
+        image: "/assets/img/team/team3.jpg",
         icon: ScaleIcon,
         social: [
             {

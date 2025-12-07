@@ -39,6 +39,30 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Dashboard
                                 </NavLink>
+                                <NavLink
+                                    :href="route('products.index')"
+                                    :active="route().current('products.index')"
+                                >
+                                    Products
+                                </NavLink>
+                                <NavLink
+                                    :href="route('categories.index')"
+                                    :active="route().current('categories.index')"
+                                >
+                                    Categories
+                                </NavLink>
+                                <NavLink
+                                    :href="route('requests.index')"
+                                    :active="route().current('requests.index')"
+                                >
+                                    Request/Messages
+                                </NavLink>
+                                <NavLink
+                                    :href="route('services.index')"
+                                    :active="route().current('services.index')"
+                                >
+                                    Services
+                                </NavLink>
                             </div>
                         </div>
 

@@ -21,6 +21,7 @@ class PageController extends Controller
         return Inertia::render('Services/Index');
     }
 
+
     public function products()
     {
         return Inertia::render('Products/Index');

@@ -7,21 +7,25 @@ export default defineConfig(({ command }) => ({
     plugins: [
         laravel({
             input: ["resources/css/app.css", "resources/js/app.js"],
-            refresh: true,
+            refresh: [
+                "resources/views/**",  // auto reload blade
+                "resources/js/**",     // auto reload vue/js
+                "resources/css/**",    // auto reload css
+                "routes/**",           // reload on route changes
+                "app/**",              // reload on php changes
+            ],
             buildDirectory: "build",
         }),
         vue(),
     ],
 
-    // ✅ Local dev server configuration (Laravel + Docker + public/)
     server: {
-        host: "0.0.0.0", // allow access from container or LAN
+        host: "0.0.0.0",
         port: 5173,
         strictPort: true,
         hmr: {
-            host: "localhost", // or your machine IP if testing on LAN/mobile
+            host: "localhost",
         },
-        // 👇 allow Vite to serve assets from Laravel's public folder
         fs: {
             allow: [
                 path.resolve(__dirname, "public"),
@@ -29,6 +33,7 @@ export default defineConfig(({ command }) => ({
             ],
         },
     },
+
     build: {
         outDir: "public/build",
         emptyOutDir: true,
@@ -38,14 +43,10 @@ export default defineConfig(({ command }) => ({
         },
     },
 
-    // ✅ Resolve aliases
     resolve: {
         alias: {
             "@": "/resources/js",
             vue: "vue/dist/vue.esm-bundler.js",
         },
     },
-
-    // ✅ Public directory explicitly set (optional but safe)
-    // publicDir: "public",
 }));
