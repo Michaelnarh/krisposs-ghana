@@ -14,14 +14,11 @@ return new class extends Migration
         Schema::create('requests', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('service_id')->nullable();
             $table->string('message')->nullable();
             $table->string('quantity');
-            $table->string('product_id');
+            $table->string('service_id')->constrained("services")->onDeleteCascade();
+            $table->string('product_id')->constrained("products")->onDeleteCascade();
             $table->timestamps();
-
-            $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
-            $table->foreign('service_id')->references('id')->on('services')->onDelete('cascade');
         });
     }
 

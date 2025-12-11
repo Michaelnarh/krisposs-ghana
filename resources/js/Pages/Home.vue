@@ -91,7 +91,7 @@
 
         <section class="py-12">
     <h2 class="text-center text-xl md:text-2xl font-semibold mb-8">
-        Over 10 strategic school partnerships across the ghana (and still counting)
+        Over 10 strategic school partnerships across Ghana (and still counting)
     </h2>
 
     <div class="overflow-hidden relative">

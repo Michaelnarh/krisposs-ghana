@@ -15,19 +15,17 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('description')->nullable();
-            $table->string('category_id')->nullable();
-            $table->string('service_id')->nullable();
             $table->string('grade')->nullable();
             $table->string('brand')->nullable();
             $table->string('color')->nullable();
             $table->string('size')->nullable();
             $table->decimal('price', 10, 2);
             $table->string('image_url');
+            $table->string('category_id')->constrained("categories")->onDeleteCascade();
+            $table->string('service_id')->constrained("services")->onDeleteCascade();
             $table->string('public_id');
             $table->timestamps();
-            
-            $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade');
-            $table->foreign('service_id')->references('id')->on('services')->onDelete('cascade');
+           
         });
     }
 

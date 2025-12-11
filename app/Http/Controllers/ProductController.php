@@ -8,6 +8,8 @@ use App\Models\Category;
 use App\Models\Service;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
+
 
 class ProductController extends Controller
 {
@@ -31,23 +33,18 @@ class ProductController extends Controller
 
         $file = $request->file('image');
 
-        // // Upload file to Cloudinary via Storage facade
-        // $path = Storage::disk('cloudinary')->putFile('krispos_products', $file);
+        $path = $request->file('image')->getRealPath();
 
-        // // Get uploaded file details
-        // $uploadedFile = Storage::disk('cloudinary')->url($path); // secure URL
-        // $publicId     = pathinfo($path, PATHINFO_FILENAME);      // public_id for Cloudinary
+        $upload = Cloudinary::uploadApi()->upload($path, [
+            'folder' => 'krispos_products'
+        ]);
 
-     $upload = Cloudinary::uploadApi()->upload($file, [
-         'folder' => 'krispos_products'
-     ]);
-
-        // Create product
         $product = Product::create([
             'name'        => $request->name,
             'description' => $request->description,
             'price'       => $request->price,
             'category_id' => $request->category_id,
+            'grade'       => $request->grade,
             'service_id'  => $request->service_id,
             'brand'       => $request->brand,
             'color'       => $request->color,

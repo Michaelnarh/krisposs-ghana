@@ -6,7 +6,7 @@
         <div class="absolute inset-0">
           <img
             class="w-full h-full object-cover object-top opacity-100"
-            src="@/assets/img/banner1.jpg"
+            src="/assets/img/banner1.jpg"
             alt="School Supplies"
           />
           <!-- <div class="absolute inset-0  mix-blend-multiply" aria-hidden="true"></div> -->
@@ -264,7 +264,7 @@
                     <span class="sr-only">Close menu</span>
                     <XIcon class="h-6 w-6" aria-hidden="true" />
                   </button>
-                </div>
+              </div>
 
                 <!-- Mobile Filters -->
                 <div class="mt-4 border-t border-gray-200">
