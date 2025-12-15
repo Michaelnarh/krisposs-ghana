@@ -61,7 +61,7 @@
     <div class="absolute inset-0">
         <img
             class="w-full h-full object-cover rounded-2xl object-top"
-            src="@/assets/img/banner1.jpg"
+            src="@/assets/img/slider_welcome.png"
             alt="School Supplies"
             style="height: 430px"
         />
@@ -153,147 +153,119 @@
 </section>
 
         <!-- product list section -->
-        <section class="py-12 px-6 md:px-12 bg-white">
-            <div class="grid md:grid-cols-2 gap-6">
-                <!-- Floradish formula -->
-                <div
-                    class="rounded-2xl bg-[#FFE7C5] flex flex-col md:flex-row justify-between items-center p-8"
-                >
-                    <div class="max-w-md">
-                        <h2
-                            class="text-2xl md:text-3xl font-semibold text-gray-900 mb-2"
-                        >
-                            Floradish formula
-                        </h2>
-                        <p class="text-gray-700 mb-6">
-                            The ideal supplement to help boost all-round health
-                            and vitality
-                        </p>
-                        <button
-                            class="flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-full font-medium hover:bg-green-700 transition"
-                        >
-                            View product
-                            <ArrowRightIcon class="w-5 h-5" />
-                        </button>
-                    </div>
-                    <img
-                        src="@/assets/img/img_05.png"
-                        alt="Floradish formula"
-                        class="w-48 md:w-60 mt-6 md:mt-0"
-                    />
+      <section class="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Row 1 -->
+            <div
+                class="rounded-2xl bg-[#FFE7C5] flex flex-col md:flex-row justify-between items-center p-6 lg:p-8"
+            >
+                <div class="flex-1 mb-6 md:mb-0 md:mr-6">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">
+                        Customizable Books
+                    </h2>
+                    <p class="text-gray-700 mb-4">
+                        Tailored educational materials for your unique needs
+                    </p>
+                    <button
+                        class="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-green-700 transition-colors"
+                    >
+                        View product
+                        <ArrowRightIcon class="w-5 h-5" />
+                    </button>
                 </div>
-
-                <!-- Lozaty lozenges -->
-                <div
-                    class="rounded-2xl bg-[#EEDCF5] flex flex-col md:flex-row justify-between items-center p-8"
-                >
-                    <div class="max-w-md">
-                        <h2
-                            class="text-2xl md:text-3xl font-semibold text-gray-900 mb-2"
-                        >
-                            Lozaty lozenges
-                        </h2>
-                        <p class="text-gray-700 mb-6">
-                            Sore throat relief in just 30 seconds
-                        </p>
-                        <button
-                            class="flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-full font-medium hover:bg-green-700 transition"
-                        >
-                            View products
-                            <ArrowRightIcon class="w-5 h-5" />
-                        </button>
-                    </div>
+                <div class="flex-shrink-0">
                     <img
-                        src="@/assets/img/img_05.png"
-                        alt="Lozaty lozenges"
-                        class="w-48 md:w-60 mt-6 md:mt-0"
-                    />
-                </div>
-
-                <!-- Green Stress -->
-                <div
-                    class="rounded-2xl bg-[#D8F3D8] flex flex-col md:flex-row justify-between items-center p-8 md:col-span-2 md:w-1/2"
-                >
-                    <div class="max-w-md">
-                        <h2
-                            class="text-2xl md:text-3xl font-semibold text-gray-900 mb-2"
-                        >
-                            Green Stress
-                        </h2>
-                        <p class="text-gray-700 mb-6">
-                            Unlock tranquillity with the stress relief
-                            herbal-based supplement
-                        </p>
-                        <button
-                            class="flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-full font-medium hover:bg-green-700 transition"
-                        >
-                            View product
-                            <ArrowRightIcon class="w-5 h-5" />
-                        </button>
-                    </div>
-                    <img
-                        src="@/assets/img/img_06.png"
-                        alt="Green Stress"
-                        class="w-48 md:w-60 mt-6 md:mt-0"
+                        src="@/assets/img/img_02.png"
+                        alt="Customizable Books"
+                        class="w-40 md:w-48 lg:w-56 object-contain"
                     />
                 </div>
             </div>
-        </section>
 
+            <div
+                class="rounded-2xl bg-[#EEDCF5] flex flex-col md:flex-row justify-between items-center p-6 lg:p-8"
+            >
+                <div class="flex-1 mb-6 md:mb-0 md:mr-6">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">
+                        Office and Stationary Supplies
+                    </h2>
+                    <p class="text-gray-700 mb-4">
+                        Quality office supplies for your business needs
+                    </p>
+                    <button
+                        class="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-green-700 transition-colors"
+                    >
+                        View products
+                        <ArrowRightIcon class="w-5 h-5" />
+                    </button>
+                </div>
+                <div class="flex-shrink-0">
+                    <img
+                        src="@/assets/img/stationery-notebooks-isolated-white_196038-1963.avif"
+                        alt="Office and Stationary Supplies"
+                        class="w-40 md:w-48 lg:w-56 object-contain"
+                    />
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div
+                class="rounded-2xl bg-[#D8F3D8] flex flex-col md:flex-row justify-between items-center p-6 lg:p-8"
+            >
+                <div class="flex-1 mb-6 md:mb-0 md:mr-6">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">
+                        Track suit and Students Wears
+                    </h2>
+                    <p class="text-gray-700 mb-4">
+                        Quality student wears for schools and institutions
+                    </p>
+                    <button
+                        class="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-green-700 transition-colors"
+                    >
+                        View products
+                        <ArrowRightIcon class="w-5 h-5" />
+                    </button>
+                </div>
+                <div class="flex-shrink-0">
+                    <img
+                        src="@/assets/img/track_suite_wear.png"
+                        alt="Track suit and Students Wears"
+                        class="w-40 md:w-48 lg:w-56 object-contain"
+                    />
+                </div>
+            </div>
+
+            <div
+                class="rounded-2xl bg-[#D6EAF8] flex flex-col md:flex-row justify-between items-center p-6 lg:p-8"
+            >
+                <div class="flex-1 mb-6 md:mb-0 md:mr-6">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">
+                        Business Consulting
+                    </h2>
+                    <p class="text-gray-700 mb-4">
+                        Professional consulting services to help grow your business
+                    </p>
+                    <button
+                        class="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-green-700 transition-colors"
+                    >
+                        View services
+                        <ArrowRightIcon class="w-5 h-5" />
+                    </button>
+                </div>
+                <div class="flex-shrink-0">
+                    <img
+                        src="@/assets/img/services/business_consulting/certificate_of_birth.jpg"
+                        alt="Business Consulting"
+                        class="w-40 md:w-48 lg:w-56 object-contain rounded-lg"
+                    />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
         <!-- About Section -->
-        <!-- <div class="py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="lg:text-center">
-          <h2 class="text-base text-primary-600 font-semibold tracking-wide uppercase">About Us</h2>
-          <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-            Your Success is Our Business
-          </p>
-          <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
-            Krisposs Ghana Ltd is a leading provider of business consulting, school supplies, and paralegal services in Ghana, dedicated to delivering excellence and building lasting relationships with our clients.
-          </p>
-        </div>
-
-        <div class="mt-10">
-          <div class="space-y-10 md:space-y-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-10">
-            <div class="relative">
-              <div class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-primary-500 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <p class="ml-16 text-lg leading-6 font-medium text-gray-900">Expertise</p>
-              <p class="mt-2 ml-16 text-base text-gray-500">
-                Our team of experienced professionals brings years of industry knowledge and expertise to every project.
-              </p>
-            </div>
-
-            <div class="relative">
-              <div class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-primary-500 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <p class="ml-16 text-lg leading-6 font-medium text-gray-900">Integrity</p>
-              <p class="mt-2 ml-16 text-base text-gray-500">
-                We conduct our business with the highest level of integrity, honesty, and transparency.
-              </p>
-            </div>
-
-            <div class="relative">
-              <div class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-primary-500 text-white">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <p class="ml-16 text-lg leading-6 font-medium text-gray-900">Commitment</p>
-              <p class="mt-2 ml-16 text-base text-gray-500">
-                We are committed to delivering exceptional value and exceeding our clients' expectations.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div> -->
+  
 
         <!-- Services Section -->
         <div class="py-12 bg-gray-50">
@@ -401,7 +373,7 @@
                             </p>
                             <Link
                                 :href="route('services.school-supplies')"
-                                class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center"
+                                class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center py-4"
                             >
                                 View Catalog
                                 <svg
@@ -451,7 +423,7 @@
                             </p>
                             <Link
                                 :href="route('services.paralegal')"
-                                class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center"
+                                class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center py-4"
                             >
                                 Get Started
                                 <svg

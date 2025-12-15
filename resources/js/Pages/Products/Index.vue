@@ -111,6 +111,33 @@
                     <InputError :message="form.errors.quantity" class="mt-2" />
                   </div>
                 </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <InputLabel for="full_name" value="Full Name" />
+                    <TextInput
+                      id="full_name"
+                      v-model="form.full"
+                      type="number"
+                      min="1"
+                      class="mt-1 block w-full"
+                      required
+                    />
+                    <InputError :message="form.errors.category_id" class="mt-2" />
+                  </div>
+
+                  <div>
+                    <InputLabel for="quantity" value="Quantity" />
+                    <TextInput
+                      id="quantity"
+                      v-model="form.quantity"
+                      type="number"
+                      min="1"
+                      class="mt-1 block w-full"
+                      required
+                    />
+                    <InputError :message="form.errors.quantity" class="mt-2" />
+                  </div>
+                </div>
 
               </div>
 
@@ -182,7 +209,9 @@ const form = useForm({
   message: '',
   category_id: '',
   quantity: 1,
-  product_id: null
+  product_id: null,
+  full_name:'',
+  contact:''
 });
 
 // Open modal with product data

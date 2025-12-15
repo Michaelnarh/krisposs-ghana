@@ -44,12 +44,12 @@
                                     documentation needs.
                                 </p>
                                 <div class="mt-4">
-                                    <Link
-                                        href="/contact"
+                                    <button
+                                        @click="openRequestModal(null)"
                                         class="w-full flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700"
                                     >
                                         Schedule Consultation
-                                    </Link>
+                                    </button>
                                 </div>
                             </div>
 
@@ -225,8 +225,8 @@
                                                             Starting price
                                                         </p>
                                                     </div>
-                                                    <Link
-                                                        href="/contact"
+                                                    <button
+                                                        @click="openRequestModal(service)"
                                                         class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
                                                     >
                                                         Request Service
@@ -234,7 +234,7 @@
                                                             class="ml-2 -mr-1 h-4 w-4"
                                                             aria-hidden="true"
                                                         />
-                                                    </Link>
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
@@ -365,8 +365,8 @@
                                     Contact us today for a free consultation and let our experienced paralegals handle your legal documentation needs.
                                 </p>
                                 <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                                    <Link
-                                        href="/contact"
+                                    <button
+                                        @click="openRequestModal(null)"
                                         class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-primary-700 bg-white hover:bg-gray-50 shadow-lg"
                                     >
                                         Request Service Now
@@ -374,7 +374,7 @@
                                             class="ml-2 -mr-1 h-5 w-5"
                                             aria-hidden="true"
                                         />
-                                    </Link>
+                                    </button>
                                     <a
                                         href="tel:0246924964"
                                         class="inline-flex items-center justify-center px-6 py-3 border-2 border-white text-base font-medium rounded-lg text-white hover:bg-white hover:text-primary-700 transition-colors"
@@ -389,13 +389,175 @@
                 </div>
             </div>
         </div>
+
+        <!-- Request Service Modal -->
+        <Modal :show="showRequestModal" @close="closeRequestModal" max-width="2xl">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">
+                        Request Service
+                    </h2>
+                    <button
+                        @click="closeRequestModal"
+                        class="text-gray-400 hover:text-gray-500"
+                    >
+                        <span class="sr-only">Close</span>
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div v-if="selectedService" class="mb-6 p-4 bg-primary-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center">
+                            <component
+                                :is="selectedService.icon"
+                                class="h-5 w-5 text-primary-600"
+                                aria-hidden="true"
+                            />
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-lg font-semibold text-gray-900">{{ selectedService.name }}</h3>
+                            <p class="text-sm text-gray-600">{{ selectedService.description }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form @submit.prevent="submitRequest">
+                    <div class="space-y-6">
+                        <!-- Title Field -->
+                        <div>
+                            <InputLabel for="title" value="Service Title" />
+                            <TextInput
+                                id="title"
+                                v-model="form.title"
+                                type="text"
+                                class="mt-1 block w-full"
+                                required
+                                autofocus
+                                :placeholder="selectedService ? `Request for ${selectedService.name}` : 'Enter service title'"
+                            />
+                            <InputError :message="form.errors.title" class="mt-2" />
+                        </div>
+
+                        <!-- Name Field -->
+                        <div>
+                            <InputLabel for="name" value="Your Name" />
+                            <TextInput
+                                id="name"
+                                v-model="form.name"
+                                type="text"
+                                class="mt-1 block w-full"
+                                required
+                                placeholder="Enter your full name"
+                            />
+                            <InputError :message="form.errors.name" class="mt-2" />
+                        </div>
+
+                        <!-- Contact Field -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <InputLabel for="phone" value="Phone Number" />
+                                <div class="mt-1 flex rounded-md shadow-sm">
+                                    <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
+                                        +233
+                                    </span>
+                                    <TextInput
+                                        id="phone"
+                                        v-model="form.phone"
+                                        type="tel"
+                                        class="block w-full rounded-l-none"
+                                        required
+                                        placeholder="24 692 4964"
+                                    />
+                                </div>
+                                <InputError :message="form.errors.phone" class="mt-2" />
+                            </div>
+
+                            <div>
+                                <InputLabel for="email" value="Email Address" />
+                                <TextInput
+                                    id="email"
+                                    v-model="form.email"
+                                    type="email"
+                                    class="mt-1 block w-full"
+                                    required
+                                    placeholder="your@email.com"
+                                />
+                                <InputError :message="form.errors.email" class="mt-2" />
+                            </div>
+                        </div>
+
+                        <!-- Message Field -->
+                        <div>
+                            <InputLabel for="message" value="Message / Additional Details" />
+                            <textarea
+                                id="message"
+                                v-model="form.message"
+                                rows="4"
+                                class="mt-1 block w-full border-gray-300 focus:border-primary-500 focus:ring-primary-500 rounded-md shadow-sm"
+                                placeholder="Please provide details about your request, including any specific requirements or deadlines..."
+                                required
+                            ></textarea>
+                            <InputError :message="form.errors.message" class="mt-2" />
+                        </div>
+
+                    
+                        <!-- Additional Info -->
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="text-sm font-medium text-gray-900 mb-2">What happens next?</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li class="flex items-start">
+                                    <CheckIcon class="h-4 w-4 text-green-500 mt-0.5 mr-2 flex-shrink-0" />
+                                    <span>We'll contact you within 24 hours to discuss your request</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <CheckIcon class="h-4 w-4 text-green-500 mt-0.5 mr-2 flex-shrink-0" />
+                                    <span>Provide you with a detailed quote and timeline</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <CheckIcon class="h-4 w-4 text-green-500 mt-0.5 mr-2 flex-shrink-0" />
+                                    <span>Begin processing your documents upon confirmation</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-end space-x-3">
+                        <button
+                            type="button"
+                            @click="closeRequestModal"
+                            class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+                        >
+                            Cancel
+                        </button>
+                        <PrimaryButton :disabled="form.processing">
+                            <span v-if="form.processing">
+                                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                Submitting...
+                            </span>
+                            <span v-else>Submit Request</span>
+                        </PrimaryButton>
+                    </div>
+                </form>
+            </div>
+        </Modal>
     </MainLayout>
 </template>
 
 <script setup>
 import { ref } from "vue";
-import { Link } from "@inertiajs/vue3";
+import { Link, useForm } from "@inertiajs/vue3";
 import MainLayout from "@/Layouts/MainLayout.vue";
+import Modal from "@/Components/Modal.vue";
+import PrimaryButton from "@/Components/PrimaryButton.vue";
+import InputLabel from "@/Components/InputLabel.vue";
+import TextInput from "@/Components/TextInput.vue";
+import InputError from "@/Components/InputError.vue";
 import {
     DocumentTextIcon,
     UserGroupIcon,
@@ -427,6 +589,62 @@ import passportImage from '@/assets/img/services/paralegal/passport.jpg';
 import transferImage from '@/assets/img/services/paralegal/transfer_of_deeds.jpg';
 import agreementImage from '@/assets/img/services/paralegal/agreement.jpg';
 import stampingImage from '@/assets/img/services/paralegal/stamping.jpg';
+
+// Modal state
+const showRequestModal = ref(false);
+const selectedService = ref(null);
+
+// Form setup
+const form = useForm({
+    title: '',
+    name: '',
+    phone: '',
+    email: '',
+    message: '',
+  
+});
+
+// Open modal for service request
+const openRequestModal = (service) => {
+    selectedService.value = service;
+    
+    // Pre-fill form with service info if available
+    if (service) {
+        form.title = `Request for ${service.name}`;
+      
+    } else {
+        form.title = '';
+       
+    }
+    
+    showRequestModal.value = true;
+};
+
+// Close modal
+const closeRequestModal = () => {
+    showRequestModal.value = false;
+    selectedService.value = null;
+    form.reset();
+    form.clearErrors();
+};
+
+// Submit request
+const submitRequest = () => {
+    form.post(route('requests.store'), {
+        preserveScroll: true,
+        onSuccess: () => {
+            closeRequestModal();
+            // Show success message (you can add a toast notification here)
+            alert('Your request has been submitted successfully! We will contact you shortly.');
+        },
+        onError: (errors) => {
+            console.error('Submission errors:', errors);
+        },
+        onFinish: () => {
+            // Reset form processing state
+        }
+    });
+};
 
 const services = [
     {

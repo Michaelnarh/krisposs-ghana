@@ -43,7 +43,7 @@
                     <div class="relative">
                         <img
                             class="rounded-lg shadow-xl ring-1 ring-black ring-opacity-5"
-                            src="@/assets/img/img_05.png"
+                            src="@/assets/img/graph_books.jpg"
                             alt="Our Office"
                         />
                     </div>
