@@ -4,8 +4,13 @@
 
         <BannerSection
             title="Our Services"
-            description="Comprehensive solutions tailored to meet your business and personal needs"
-            image="@/assets/img/slider-1.jpg"
+            description="At KRISPOSS GHANA LTD, we provide comprehensive business consulting 
+services designed to help entrepreneurs and organizations establish, regularize, and 
+grow their operations in Ghana with ease. We understand that setting up a business can be complex, especially when it involves 
+navigating legal and regulatory requirements. That’s why our team is dedicated to 
+simplifying the process for you — from registration to obtaining all necessary 
+permits and certifications."
+            image="assets/img/slider-1.jpg"
         />
 
         <!-- Main Content -->
@@ -23,9 +28,9 @@
                         Expert Services for Your Success
                     </p>
                     <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
-                        We provide a range of professional services designed to
-                        help businesses and individuals thrive in today's
-                        competitive environment.
+                      We provide  comprehensive business consulting 
+                    services designed to help entrepreneurs and organizations establish, regularize, and 
+                    grow their operations in Ghana with ease
                     </p>
                 </div>
 

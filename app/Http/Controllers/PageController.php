@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Inertia\Inertia;
+use App\Models\Product;
+use App\Models\Category;
+use App\Models\Service;
 
 class PageController extends Controller
 {
@@ -24,7 +27,12 @@ class PageController extends Controller
 
     public function products()
     {
-        return Inertia::render('Products/Index');
+        return Inertia::render('Products/Index',
+    [
+        'products' => Product::with('category', 'service')->get(),
+        'categories' => Category::all(),
+        'services' => Service::all(),
+    ]);
     }
 
     public function serviceDetail($service)
@@ -36,7 +44,11 @@ class PageController extends Controller
 
     public function schoolSupplies()
     {
-        return Inertia::render('Services/SchoolSupplies');
+        return Inertia::render('Services/SchoolSupplies',[
+        'products' => Product::with('category', 'service')->get(),
+        'categories' => Category::all(),
+        'services' => Service::all(),
+        ]);
     }
 
     public function paralegalServices()

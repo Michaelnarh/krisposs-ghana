@@ -112,7 +112,7 @@ const submit = () => {
     }
 
     if (isEditMode.value) {
-        formData.append('_method', 'PUT');
+        formData.append('_method', 'PATCH');
         form.post(route('products.update', form.id), {
             data: formData,
             preserveScroll: true,
@@ -193,6 +193,7 @@ const deleteProduct = (id) => {
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             <div class="text-sm text-gray-900">
+                                             
                                                 {{ product.category?.name || 'N/A' }}
                                             </div>
                                         </td>
@@ -275,20 +276,6 @@ const deleteProduct = (id) => {
                                         <InputError :message="form.errors.category_id" class="mt-2" />
                                     </div>
 
-                                    <div>
-                                        <InputLabel for="service_id" value="Service (Optional)" />
-                                        <select
-                                            id="service_id"
-                                            v-model="form.service_id"
-                                            class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
-                                        >
-                                            <option value="">Select a service (optional)</option>
-                                            <option v-for="service in services" :key="service.id" :value="service.id">
-                                                {{ service.name }}
-                                            </option>
-                                        </select>
-                                        <InputError :message="form.errors.service_id" class="mt-2" />
-                                    </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

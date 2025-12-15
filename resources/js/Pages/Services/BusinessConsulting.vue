@@ -24,9 +24,13 @@
                             Business Consulting
                         </h1>
                         <p class="mt-6 text-xl text-primary-100 max-w-3xl">
-                            Strategic guidance and expert advice to help your
-                            business grow, innovate, and achieve sustainable
-                            success.
+                        At KRISPOSS GHANA LTD, we provide comprehensive business consulting 
+                        services designed to help entrepreneurs and organizations establish, regularize, and 
+                        grow their operations in Ghana with ease. 
+                        We understand that setting up a business can be complex, especially when it involves 
+                        navigating legal and regulatory requirements. That’s why our team is dedicated to 
+                        simplifying the process for you — from registration to obtaining all necessary 
+                        permits and certifications.
                         </p>
                     </div>
                 </div>
@@ -349,7 +353,6 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
 import { Link } from "@inertiajs/vue3";
 import MainLayout from "@/Layouts/MainLayout.vue";
 import {

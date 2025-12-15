@@ -15,8 +15,10 @@ class ProductController extends Controller
 {
     public function index()
     {
+        $products = Product::with(['category', 'service'])->get();
+
         return Inertia::render('Dash/Products', [
-            'products'   => Product::all(),
+            'products'   => $products,
             'categories' => Category::all(),
             'services'   => Service::all(),
         ]);
@@ -28,7 +30,9 @@ class ProductController extends Controller
             'name'        => 'required|string|max:255',
             'description' => 'nullable|string',
             'price'       => 'required|numeric',
-            'image'       => 'required|image|max:5048',
+            'image'       => 'required|image',
+            'category_id' => 'required|exists:categories,id',
+            'service_id'  => 'nullable|exists:services,id',
         ]);
 
         $file = $request->file('image');
@@ -43,12 +47,12 @@ class ProductController extends Controller
             'name'        => $request->name,
             'description' => $request->description,
             'price'       => $request->price,
-            'category_id' => $request->category_id,
             'grade'       => $request->grade,
-            'service_id'  => $request->service_id,
             'brand'       => $request->brand,
             'color'       => $request->color,
             'size'        => $request->size,
+            'service_id'  => $request->service_id,
+            'category_id' => $request->category_id,
             'image_url'   => $upload['secure_url'],
             'public_id'   => $upload['public_id'],
         ]);

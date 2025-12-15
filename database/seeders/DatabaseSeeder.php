@@ -16,14 +16,17 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
-
-        Category::factory(10)->create();
-        Service::factory(5)->create();
-        
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-            'password' => 'password',
-        ]);
+            $this->call([
+           
+            
+            // Then other seeders
+            // RoleSeeder::class,
+            // PermissionSeeder::class,
+            // UserSeeder::class,
+            UserSeeder::class,
+            ServiceSeeder::class,
+            CategorySeeder::class,
+            ]); 
     }
 }
+

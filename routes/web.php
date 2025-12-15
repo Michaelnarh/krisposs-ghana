@@ -17,6 +17,7 @@ Route::get('/services', [PageController::class, 'services'])->name('services');
 Route::get('/services/{service}', [PageController::class, 'serviceDetail'])->name('services.detail');
 Route::get('/school-supplies', [PageController::class, 'schoolSupplies'])->name('services.school-supplies');
 Route::get('/paralegal-services', [PageController::class, 'paralegalServices'])->name('services.paralegal');
+Route::get('/busness-consultating', [PageController::class, 'businessConsultating'])->name('services.business-consulting');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/terms', [PageController::class, 'terms'])->name('terms');

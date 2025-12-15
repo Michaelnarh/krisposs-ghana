@@ -80,20 +80,17 @@
                 Grow with Us
             </h1>
             <p class="mt-6 text-xl text-primary-100 max-w-3xl">
-                Three decades of impact. Advancing health & changing lives.
+            Empowering Businesses, Schools, and Individuals with Professional Solutions
             </p>
         </div>
     </div>
 </div>
 
-        </div>
-        <!-- <HeroSlider :slides="sliderItems" :intervalTime="5000" /> -->
-
+    </div>
         <section class="py-12">
     <h2 class="text-center text-xl md:text-2xl font-semibold mb-8">
         Over 10 strategic school partnerships across Ghana (and still counting)
     </h2>
-
     <div class="overflow-hidden relative">
         <div class="flex gap-6 animate-scroll-x">
             <img
@@ -352,7 +349,7 @@
                                 competitive market.
                             </p>
                             <Link
-                                href="/services/business-consulting"
+                                :href="route('')"
                                 class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center"
                             >
                                 Learn more
@@ -403,7 +400,7 @@
                                 institutions.
                             </p>
                             <Link
-                                href="/school-supplies"
+                                :href="route('services.school-supplies')"
                                 class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center"
                             >
                                 View Catalog
@@ -453,7 +450,7 @@
                                 support services for individuals and businesses.
                             </p>
                             <Link
-                                href="/paralegal-services"
+                                :href="route('services.paralegal')"
                                 class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center"
                             >
                                 Get Started

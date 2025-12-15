@@ -5,7 +5,7 @@
             <div class="absolute inset-0">
                 <img
                     class="w-full h-full object-cover opacity-30"
-                    src="@/assets/img/img_05.png"
+                    src="@/assets/img/services/paralegal/passport_web.webp"
                     alt="Legal documents"
                 />
                 <div
@@ -158,193 +158,230 @@
                         </div>
 
                         <!-- Services -->
-                        <div class="mb-12">
+                        <div class="space-y-20">
                             <div
                                 v-for="(service, index) in services"
                                 :key="service.id"
                                 :id="service.id"
-                                class="mb-12"
+                                class="scroll-mt-20"
                             >
-                                <div class="flex items-center">
+                                <div class="relative">
+                                    <!-- Image and Content Container -->
                                     <div
-                                        class="flex-shrink-0 h-12 w-12 rounded-full bg-primary-100 flex items-center justify-center"
+                                        :class="[
+                                            'flex flex-col',
+                                            index % 2 === 0
+                                                ? 'lg:flex-row'
+                                                : 'lg:flex-row-reverse',
+                                            'gap-8',
+                                        ]"
                                     >
-                                        <component
-                                            :is="service.icon"
-                                            class="h-6 w-6 text-primary-600"
-                                            aria-hidden="true"
-                                        />
-                                    </div>
-                                    <h3
-                                        class="ml-4 text-xl font-bold text-gray-900"
-                                    >
-                                        {{ service.name }}
-                                    </h3>
-                                </div>
-                                <div class="mt-4 pl-16">
-                                    <p class="text-gray-600">
-                                        {{ service.description }}
-                                    </p>
-
-                                    <div v-if="service.details" class="mt-4">
-                                        <h4 class="font-medium text-gray-900">
-                                            What's Included:
-                                        </h4>
-                                        <ul role="list" class="mt-2 space-y-2">
-                                            <li
-                                                v-for="(
-                                                    detail, i
-                                                ) in service.details"
-                                                :key="i"
-                                                class="flex"
+                                        <!-- Image Section -->
+                                        <div class="lg:w-2/5">
+                                            <div
+                                                class="relative overflow-hidden rounded-2xl shadow-lg"
                                             >
-                                                <CheckIcon
-                                                    class="h-5 w-5 text-green-500 flex-shrink-0"
-                                                    aria-hidden="true"
-                                                />
-                                                <span
-                                                    class="ml-2 text-gray-600"
-                                                    >{{ detail }}</span
-                                                >
-                                            </li>
-                                        </ul>
-                                    </div>
-
-                                    <div v-if="service.pricing" class="mt-4">
-                                        <h4 class="font-medium text-gray-900">
-                                            Pricing:
-                                        </h4>
-                                        <p class="mt-1 text-gray-600">
-                                            {{ service.pricing }}
-                                        </p>
-                                    </div>
-
-                                    <div class="mt-6">
-                                        <Link
-                                            href="/contact"
-                                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
-                                        >
-                                            Request Service
-                                            <ArrowRightIcon
-                                                class="ml-2 -mr-1 h-4 w-4"
-                                                aria-hidden="true"
-                                            />
-                                        </Link>
-                                    </div>
-                                </div>
-
-                                <div
-                                    v-if="index < services.length - 1"
-                                    class="mt-12 border-t border-gray-200"
-                                ></div>
-                            </div>
-                        </div>
-
-                        <!-- Process -->
-                        <div class="bg-gray-50 p-6 rounded-lg">
-                            <h3 class="text-lg font-medium text-gray-900">
-                                Our Process
-                            </h3>
-                            <div class="mt-6">
-                                <div class="flow-root">
-                                    <ul role="list" class="-mb-8">
-                                        <li
-                                            v-for="(step, stepIdx) in process"
-                                            :key="step.id"
-                                        >
-                                            <div class="relative pb-8">
-                                                <span
-                                                    v-if="
-                                                        stepIdx !==
-                                                        process.length - 1
-                                                    "
-                                                    class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-gray-200"
-                                                    aria-hidden="true"
+                                                <img
+                                                    :src="service.image"
+                                                    :alt="service.name"
+                                                    class="w-full h-64 lg:h-80 object-cover transition-transform duration-500 hover:scale-105"
                                                 />
                                                 <div
-                                                    class="relative flex space-x-3"
+                                                    class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"
+                                                ></div>
+                                            </div>
+                                            <div
+                                                class="mt-4 p-4 bg-gray-50 rounded-lg"
+                                            >
+                                                <div class="flex items-center">
+                                                    <div
+                                                        class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center"
+                                                    >
+                                                        <component
+                                                            :is="service.icon"
+                                                            class="h-5 w-5 text-primary-600"
+                                                            aria-hidden="true"
+                                                        />
+                                                    </div>
+                                                    <h4
+                                                        class="ml-3 text-lg font-semibold text-gray-900"
+                                                    >
+                                                        {{ service.name }}
+                                                    </h4>
+                                                </div>
+                                                <div
+                                                    class="mt-4 flex justify-between items-center"
                                                 >
                                                     <div>
                                                         <span
-                                                            :class="[
-                                                                step.iconBackground,
-                                                                'h-8 w-8 rounded-full flex items-center justify-center ring-8 ring-white',
-                                                            ]"
+                                                            class="text-2xl font-bold text-primary-700"
+                                                            >{{
+                                                                service.pricing
+                                                            }}</span
                                                         >
-                                                            <component
-                                                                :is="step.icon"
-                                                                class="h-5 w-5 text-white"
-                                                                aria-hidden="true"
-                                                            />
-                                                        </span>
+                                                        <p
+                                                            class="text-sm text-gray-500"
+                                                        >
+                                                            Starting price
+                                                        </p>
                                                     </div>
-                                                    <div
-                                                        class="min-w-0 flex-1 pt-1.5 flex justify-between space-x-4"
+                                                    <Link
+                                                        href="/contact"
+                                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
                                                     >
-                                                        <div>
-                                                            <p
-                                                                class="text-sm text-gray-500"
+                                                        Request Service
+                                                        <ArrowRightIcon
+                                                            class="ml-2 -mr-1 h-4 w-4"
+                                                            aria-hidden="true"
+                                                        />
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Content Section -->
+                                        <div class="lg:w-3/5">
+                                            <div class="prose prose-gray max-w-none">
+                                                <h3 class="text-gray-900 text-xl font-bold mb-4">
+                                                    {{ service.name }}
+                                                </h3>
+                                                <p class="text-gray-600 mb-6">
+                                                    {{ service.description }}
+                                                </p>
+
+                                                <!-- Bullet Points -->
+                                                <div class="bg-white rounded-lg p-6 border border-gray-200">
+                                                    <h4 class="font-semibold text-gray-900 mb-4 text-lg">
+                                                        What We Offer:
+                                                    </h4>
+                                                    <ul class="space-y-3">
+                                                        <li
+                                                            v-for="(
+                                                                detail, i
+                                                            ) in service.details"
+                                                            :key="i"
+                                                            class="flex items-start"
+                                                        >
+                                                            <div class="flex-shrink-0 mt-0.5">
+                                                                <div class="h-2 w-2 rounded-full bg-primary-600"></div>
+                                                            </div>
+                                                            <span class="ml-3 text-gray-700">
+                                                                {{ detail }}
+                                                            </span>
+                                                        </li>
+                                                    </ul>
+
+                                                    <!-- Additional Features -->
+                                                    <div
+                                                        v-if="service.features"
+                                                        class="mt-8 pt-6 border-t border-gray-200"
+                                                    >
+                                                        <h5 class="font-medium text-gray-900 mb-3">
+                                                            Additional Benefits:
+                                                        </h5>
+                                                        <div
+                                                            class="grid grid-cols-1 md:grid-cols-2 gap-3"
+                                                        >
+                                                            <div
+                                                                v-for="(
+                                                                    feature, fi
+                                                                ) in service.features"
+                                                                :key="fi"
+                                                                class="flex items-center"
                                                             >
+                                                                <CheckIcon
+                                                                    class="h-5 w-5 text-green-500 flex-shrink-0"
+                                                                    aria-hidden="true"
+                                                                />
                                                                 <span
-                                                                    class="font-medium text-gray-900"
+                                                                    class="ml-2 text-sm text-gray-600"
                                                                     >{{
-                                                                        step.name
+                                                                        feature
                                                                     }}</span
                                                                 >
-                                                            </p>
-                                                            <p
-                                                                class="text-sm text-gray-500"
-                                                            >
-                                                                {{
-                                                                    step.description
-                                                                }}
-                                                            </p>
+                                                            </div>
                                                         </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Timeline for Process -->
+                                                <div
+                                                    v-if="service.timeline"
+                                                    class="mt-8"
+                                                >
+                                                    <h5 class="font-medium text-gray-900 mb-4">
+                                                        Typical Process:
+                                                    </h5>
+                                                    <div
+                                                        class="relative pl-8 border-l-2 border-primary-200 space-y-6"
+                                                    >
                                                         <div
-                                                            class="text-right text-sm whitespace-nowrap text-gray-500"
+                                                            v-for="(
+                                                                step, si
+                                                            ) in service.timeline"
+                                                            :key="si"
+                                                            class="relative"
                                                         >
-                                                            <span
-                                                                >Step
-                                                                {{
-                                                                    stepIdx + 1
-                                                                }}</span
+                                                            <div
+                                                                class="absolute -left-9 mt-1.5 h-4 w-4 rounded-full bg-primary-600 border-4 border-white"
+                                                            ></div>
+                                                            <h6
+                                                                class="text-sm font-medium text-gray-900"
                                                             >
+                                                                {{ step.title }}
+                                                            </h6>
+                                                            <p
+                                                                class="mt-1 text-sm text-gray-600"
+                                                            >
+                                                                {{ step.time }}
+                                                            </p>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </li>
-                                    </ul>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <!-- Divider between services -->
+                                <div
+                                    v-if="index < services.length - 1"
+                                    class="mt-20 pt-10 border-t border-gray-200"
+                                ></div>
                             </div>
                         </div>
 
                         <!-- CTA -->
                         <div
-                            class="mt-12 bg-primary-700 rounded-lg shadow-xl overflow-hidden"
+                            class="mt-20 bg-gradient-to-r from-primary-600 to-primary-800 rounded-2xl shadow-xl overflow-hidden"
                         >
-                            <div class="px-6 py-12 sm:px-12 text-center">
+                            <div class="px-8 py-12 sm:px-12 text-center">
                                 <h3
-                                    class="text-2xl font-extrabold text-white sm:text-3xl"
+                                    class="text-3xl font-bold text-white sm:text-4xl"
                                 >
-                                    Need Legal Assistance?
+                                    Ready to Get Started?
                                 </h3>
-                                <p class="mt-4 text-lg text-primary-100">
-                                    Our team of experienced paralegals is ready
-                                    to help you with all your legal
-                                    documentation needs.
+                                <p class="mt-4 text-lg text-primary-100 max-w-2xl mx-auto">
+                                    Contact us today for a free consultation and let our experienced paralegals handle your legal documentation needs.
                                 </p>
-                                <div class="mt-8">
+                                <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
                                     <Link
                                         href="/contact"
-                                        class="inline-flex items-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-primary-700 bg-white hover:bg-gray-50"
+                                        class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-primary-700 bg-white hover:bg-gray-50 shadow-lg"
                                     >
-                                        Contact Us Today
+                                        Request Service Now
                                         <ArrowRightIcon
-                                            class="ml-2 -mr-1 h-4 w-4"
+                                            class="ml-2 -mr-1 h-5 w-5"
                                             aria-hidden="true"
                                         />
                                     </Link>
+                                    <a
+                                        href="tel:0246924964"
+                                        class="inline-flex items-center justify-center px-6 py-3 border-2 border-white text-base font-medium rounded-lg text-white hover:bg-white hover:text-primary-700 transition-colors"
+                                    >
+                                        <PhoneIcon class="mr-2 -ml-1 h-5 w-5" />
+                                        Call Now
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -369,104 +406,208 @@ import {
     ClockIcon,
     ArrowRightIcon,
     CheckIcon,
+    ScaleIcon as ScaleOutlineIcon,
+    HandIcon as HandshakeIcon,
+    ScaleIcon as StampIcon,
 } from "@heroicons/vue/outline";
 
 import {
-    UserAddIcon,
     DocumentReportIcon,
     ClipboardCheckIcon,
     MailIcon,
+    DocumentDuplicateIcon,
+    IdentificationIcon,
+    MapIcon,
 } from "@heroicons/vue/solid";
+
+// Import images - make sure these images exist in your assets
+import affidavitImage from '@/assets/img/services/paralegal/affidavits.jpg';
+import indentureImage from '@/assets/img/services/paralegal/indenture.jpg';
+import passportImage from '@/assets/img/services/paralegal/passport.jpg';
+import transferImage from '@/assets/img/services/paralegal/transfer_of_deeds.jpg';
+import agreementImage from '@/assets/img/services/paralegal/agreement.jpg';
+import stampingImage from '@/assets/img/services/paralegal/stamping.jpg';
 
 const services = [
     {
-        id: "document-preparation",
-        name: "Document Preparation",
-        description:
-            "Professional preparation of various legal documents with precision and attention to detail.",
-        icon: DocumentTextIcon,
+        id: "affidavits-statutory-declarations",
+        name: "Affidavits and Statutory Declarations",
+        description: "We prepare and process affidavits and declarations for official, legal, and personal use in compliance with Ghanaian legal standards.",
+        icon: DocumentDuplicateIcon,
+        image: affidavitImage,
+        pricing: "Starting from GHS 150",
         details: [
-            "Drafting of legal documents",
-            "Filing court documents",
-            "Legal correspondence",
-            "Document notarization",
-            "Document authentication",
+            "Sworn affidavits for court proceedings",
+            "Statutory declarations for official purposes",
+            "Affidavits for name change applications",
+            "Age declaration affidavits",
+            "Marriage affidavits and declarations",
+            "Affidavits for lost documents",
+            "Custom declarations for specific legal needs"
         ],
-        pricing: "Starting from GHS 200",
+        features: [
+            "Same-day processing available",
+            "Legal expert review",
+            "Notarization included",
+            "Digital and physical copies",
+            "Confidential service"
+        ],
+        timeline: [
+            { title: "Document Review", time: "1-2 hours" },
+            { title: "Draft Preparation", time: "2-4 hours" },
+            { title: "Client Review", time: "Flexible" },
+            { title: "Notarization", time: "Same day" }
+        ]
     },
     {
-        id: "business-registration",
-        name: "Business Registration",
-        description:
-            "Assistance with all aspects of business registration and compliance in Ghana.",
-        icon: ClipboardListIcon,
+        id: "indentures",
+        name: "Indentures",
+        description: "We assist in drafting and registering indentures for land transactions, ensuring all documents are properly executed and recognized by the Lands Commission.",
+        icon: MapIcon,
+        image: indentureImage,
+        pricing: "Starting from GHS 800",
         details: [
-            "Company name search and reservation",
-            "Business registration with RGD",
-            "Tax identification number (TIN) registration",
-            "Business operating permits",
-            "Annual returns filing",
+            "Land indenture preparation and drafting",
+            "Title search and verification",
+            "Lands Commission registration",
+            "Stamping and certification",
+            "Survey plan verification",
+            "Site plan preparation",
+            "Boundary demarcation documentation"
         ],
-        pricing: "Starting from GHS 1,500",
+        features: [
+            "Lands Commission liaison",
+            "Title authenticity verification",
+            "Quick processing",
+            "Follow-up service included",
+            "Legal compliance guarantee"
+        ],
+        timeline: [
+            { title: "Title Search", time: "1-2 days" },
+            { title: "Document Drafting", time: "2-3 days" },
+            { title: "Client Approval", time: "Flexible" },
+            { title: "Registration", time: "5-7 working days" }
+        ]
     },
     {
-        id: "immigration-services",
-        name: "Immigration Services",
-        description:
-            "Support with visa applications, work permits, and other immigration-related matters.",
-        icon: UserAddIcon,
+        id: "passport-applications",
+        name: "Passport Applications and Renewals",
+        description: "We support individuals in completing and submitting passport applications or renewals quickly and correctly.",
+        icon: IdentificationIcon,
+        image: passportImage,
+        pricing: "Starting from GHS 400",
         details: [
-            "Visa applications and extensions",
-            "Work and residence permits",
-            "Dependent permits",
-            "Citizenship applications",
-            "Passport applications",
+            "New passport application processing",
+            "Passport renewal applications",
+            "Lost passport replacement",
+            "Emergency passport services",
+            "Document verification and compilation",
+            "Appointment booking assistance",
+            "Collection and delivery service"
         ],
-        pricing: "Starting from GHS 1,000",
+        features: [
+            "Express service available",
+            "Error-free applications",
+            "Online tracking",
+            "Collection service",
+            "Guaranteed submission"
+        ],
+        timeline: [
+            { title: "Document Collection", time: "1 day" },
+            { title: "Application Processing", time: "1-2 days" },
+            { title: "Submission", time: "Within 3 days" },
+            { title: "Collection", time: "Based on passport office" }
+        ]
     },
     {
-        id: "land-documentation",
-        name: "Land Documentation",
-        description:
-            "Assistance with land documentation and property registration processes.",
+        id: "deed-transfer",
+        name: "Deed of Transfer",
+        description: "We help in the preparation and processing of property transfer documents, ensuring smooth and legal ownership transitions.",
         icon: DocumentReportIcon,
+        image: transferImage,
+        pricing: "Starting from GHS 1,200",
         details: [
-            "Land title search",
-            "Deed preparation and registration",
-            "Land title transfer",
-            "Lease agreements",
-            "Land dispute documentation",
+            "Deed of transfer preparation",
+            "Property title verification",
+            "Consent letters from relevant authorities",
+            "Stamp duty assessment and payment",
+            "Land title registry registration",
+            "Transfer tax computation",
+            "Completion certificate processing"
         ],
-        pricing: "Starting from GHS 2,000",
+        features: [
+            "Full legal compliance",
+            "Tax optimization advice",
+            "Registration guarantee",
+            "Title insurance guidance",
+            "One-stop service"
+        ],
+        timeline: [
+            { title: "Document Verification", time: "2-3 days" },
+            { title: "Deed Preparation", time: "3-4 days" },
+            { title: "Stamp Duty", time: "1-2 days" },
+            { title: "Registration", time: "7-10 working days" }
+        ]
     },
     {
-        id: "legal-research",
-        name: "Legal Research",
-        description:
-            "Thorough legal research to support your case or business decisions.",
-        icon: ClipboardCheckIcon,
-        details: [
-            "Case law research",
-            "Statutory research",
-            "Legal opinion drafting",
-            "Regulatory compliance research",
-            "Document review and analysis",
-        ],
-        pricing: "Starting from GHS 500 per hour",
-    },
-    {
-        id: "court-process-serving",
-        name: "Court Process Serving",
-        description: "Professional and timely service of court documents.",
-        icon: ScaleIcon,
-        details: [
-            "Service of court documents",
-            "Filing court documents",
-            "Document retrieval from courts",
-            "Case status updates",
-            "Court appearance support",
-        ],
+        id: "agreements",
+        name: "Agreements",
+        description: "From tenancy and business agreements to partnership and service contracts, we help draft clear, binding, and fair agreements that protect your interests.",
+        icon: HandshakeIcon,
+        image: agreementImage,
         pricing: "Starting from GHS 300",
+        details: [
+            "Tenancy and lease agreements",
+            "Business partnership agreements",
+            "Service contracts and agreements",
+            "Employment contracts",
+            "Sales and purchase agreements",
+            "Loan and financial agreements",
+            "Confidentiality agreements"
+        ],
+        features: [
+            "Custom drafting",
+            "Legal review",
+            "Negotiation support",
+            "Amendment services",
+            "Digital signing support"
+        ],
+        timeline: [
+            { title: "Requirement Analysis", time: "1-2 hours" },
+            { title: "Draft Preparation", time: "2-3 days" },
+            { title: "Review Cycles", time: "Flexible" },
+            { title: "Finalization", time: "1 day" }
+        ]
+    },
+    {
+        id: "stamping-notarisation",
+        name: "Stamping and Notarisation",
+        description: "We handle document stamping, certification, and notarisation in line with legal and institutional requirements.",
+        icon: StampIcon,
+        image: stampingImage,
+        pricing: "Starting from GHS 100",
+        details: [
+            "Document stamping at IRS",
+            "Notarization of legal documents",
+            "Certification of true copies",
+            "Apostille services",
+            "Embassy legalization",
+            "Document authentication",
+            "Witness services"
+        ],
+        features: [
+            "Same-day service",
+            "Multiple document discount",
+            "Pickup and delivery",
+            "Bulk processing",
+            "Government liaison"
+        ],
+        timeline: [
+            { title: "Document Review", time: "1-2 hours" },
+            { title: "Stamping Process", time: "Same day" },
+            { title: "Notarization", time: "Same day" },
+            { title: "Certification", time: "Same day" }
+        ]
     },
 ];
 
@@ -474,50 +615,90 @@ const process = [
     {
         id: 1,
         name: "Initial Consultation",
-        description:
-            "We discuss your legal needs and provide an overview of our services and process.",
+        description: "Free consultation to understand your needs and provide the best solution.",
         icon: UserGroupIcon,
         iconBackground: "bg-primary-500",
     },
     {
         id: 2,
-        name: "Document Collection",
-        description:
-            "You provide all necessary documents and information for your case.",
+        name: "Document Preparation",
+        description: "Our experts prepare your documents with precision and attention to detail.",
         icon: DocumentTextIcon,
         iconBackground: "bg-green-500",
     },
     {
         id: 3,
-        name: "Document Preparation",
-        description:
-            "Our paralegals prepare your documents with precision and attention to detail.",
-        icon: ClipboardListIcon,
+        name: "Review & Approval",
+        description: "You review the documents and approve before we proceed.",
+        icon: CheckCircleIcon,
         iconBackground: "bg-blue-500",
     },
     {
         id: 4,
-        name: "Review & Approval",
-        description:
-            "You review the prepared documents and request any necessary changes.",
-        icon: CheckCircleIcon,
+        name: "Processing & Filing",
+        description: "We handle all government filings and follow-ups on your behalf.",
+        icon: ClipboardListIcon,
         iconBackground: "bg-yellow-500",
     },
     {
         id: 5,
-        name: "Filing & Follow-up",
-        description:
-            "We file your documents with the appropriate authorities and handle all follow-ups.",
-        icon: MailIcon,
+        name: "Quality Check",
+        description: "Final verification to ensure everything meets legal standards.",
+        icon: ClipboardCheckIcon,
         iconBackground: "bg-purple-500",
     },
     {
         id: 6,
-        name: "Completion",
-        description:
-            "Your documents are processed and returned to you with all necessary certifications.",
-        icon: CheckCircleIcon,
-        iconBackground: "bg-green-500",
+        name: "Delivery & Support",
+        description: "Documents delivered with ongoing support for any questions.",
+        icon: MailIcon,
+        iconBackground: "bg-indigo-500",
     },
 ];
 </script>
+
+<style scoped>
+.prose ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.prose ul li {
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.prose ul li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #4f46e5; /* primary-600 */
+    font-weight: bold;
+}
+
+.scroll-mt-20 {
+    scroll-margin-top: 5rem;
+}
+
+/* Smooth hover effects */
+.hover\:scale-105 {
+    transition: transform 0.3s ease;
+}
+
+/* Custom bullet points */
+.bullet-point {
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.bullet-point:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4f46e5;
+}
+</style>

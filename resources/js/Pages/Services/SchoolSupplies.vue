@@ -6,7 +6,7 @@
         <div class="absolute inset-0">
           <img
             class="w-full h-full object-cover object-top opacity-100"
-            src="/assets/img/banner1.jpg"
+            src="@/assets/img/banner1.jpg"
             alt="School Supplies"
           />
           <!-- <div class="absolute inset-0  mix-blend-multiply" aria-hidden="true"></div> -->
@@ -18,7 +18,12 @@
           <div class="max-w-3xl">
             <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">School Supplies</h1>
             <p class="mt-6 text-xl text-primary-100 max-w-3xl">
-              High-quality educational materials and resources for schools, teachers, and students at all levels.
+              We are dedicated to supporting educational institutions with high-quality, 
+              customized school supplies that reflect excellence, identity, and durability. We 
+              understand that every school has its own unique brand and culture — and our 
+              products are designed to capture just that. 
+              We provide a full range of school supplies tailored to meet the needs of basic, 
+              secondary, and tertiary institutions across Ghana.
             </p>
           </div>
         </div>
@@ -53,7 +58,7 @@
                 class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-md"
               >
                 <option value="all">All Categories</option>
-                <option v-for="category in categories" :key="category.id" :value="category.id">
+                <option v-for="category in suppliesCategories.value" :key="category.id" :value="category.id">
                   {{ category.name }}
                 </option>
               </select>
@@ -131,7 +136,7 @@
             <div class="border-b border-gray-200 py-6">
               <h4 class="text-sm font-medium text-gray-900 mb-4">Categories</h4>
               <div class="space-y-4">
-                <div v-for="category in categories" :key="category.id" class="flex items-center">
+                <div v-for="category in suppliesCategories" :key="category.id" class="flex items-center">
                   <input
                     :id="`category-${category.id}`"
                     :value="category.id"
@@ -140,7 +145,7 @@
                     class="h-4 w-4 border-gray-300 rounded text-primary-600 focus:ring-primary-500"
                   />
                   <label :for="`category-${category.id}`" class="ml-3 text-sm text-gray-600">
-                    {{ category.name }} ({{ category.count }})
+                    {{ category.name }} 
                   </label>
                 </div>
               </div>
@@ -202,8 +207,8 @@
               <div v-for="product in sortedProducts" :key="product.id" class="group relative bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
                 <div class="w-full min-h-80 bg-gray-200 aspect-w-1 aspect-h-1 overflow-hidden group-hover:opacity-75 lg:h-80 lg:aspect-none">
                   <img
-                    :src="product.imageSrc"
-                    :alt="product.imageAlt"
+                    :src="product.image_url"
+                    :alt="product.name"
                     class="w-full h-full object-center object-cover lg:w-full lg:h-full"
                   />
                 </div>
@@ -216,7 +221,7 @@
                           {{ product.name }}
                         </a>
                       </h3>
-                      <p class="mt-1 text-sm text-gray-500 capitalize">{{ product.category }}</p>
+                      <p class="mt-1 text-sm text-gray-500 capitalize">{{ product.category.name }}</p>
                     </div>
                     <p class="text-sm font-medium text-gray-900">{{ formatPrice(product.price) }}</p>
                   </div>
@@ -340,7 +345,7 @@
                     </h3>
                     <DisclosurePanel class="pt-6">
                       <div class="space-y-4">
-                        <div v-for="category in categories" :key="category.id" class="flex items-center">
+                        <div v-for="category in suppliesCategories" :key="category.id" class="flex items-center">
                           <input
                             :id="`mobile-category-${category.id}`"
                             :value="category.id"
@@ -349,7 +354,7 @@
                             class="h-4 w-4 border-gray-300 rounded text-primary-600 focus:ring-primary-500"
                           />
                           <label :for="`mobile-category-${category.id}`" class="ml-3 text-sm text-gray-600">
-                            {{ category.name }} ({{ category.count }})
+                            {{ category.name }}
                           </label>
                         </div>
                       </div>
@@ -417,107 +422,13 @@ import {
 } from '@heroicons/vue/outline';
 import MainLayout from '@/Layouts/MainLayout.vue';
 
-// Sample data
-const products = ref([
-  {
-    id: 1,
-    name: 'Exercise Books (Pack of 10)',
-    category: 'stationery',
-    price: 25.99,
-    imageSrc: '@/assets/img/products/notebooks.jpg',
-    imageAlt: 'Pack of exercise books',
-    inStock: true,
-    gradeLevel: ['basic', 'secondary']
-  },
-  {
-    id: 2,
-    name: 'Scientific Calculator',
-    category: 'electronics',
-    price: 89.99,
-    imageSrc: '@/assets/img/products/calculator.jpg',
-    imageAlt: 'Scientific calculator',
-    inStock: true,
-    gradeLevel: ['secondary', 'tertiary']
-  },
-  {
-    id: 3,
-    name: 'Mathematics Textbook JHS',
-    category: 'textbooks',
-    price: 45.50,
-    imageSrc: '@/assets/img/products/math-textbook.jpg',
-    imageAlt: 'Mathematics textbook',
-    inStock: true,
-    gradeLevel: ['basic']
-  },
-  {
-    id: 4,
-    name: 'School Uniform Set',
-    category: 'uniforms',
-    price: 120.00,
-    imageSrc: '@/assets/img/products/uniform.jpg',
-    imageAlt: 'School uniform',
-    inStock: true,
-    gradeLevel: ['basic', 'secondary']
-  },
-  {
-    id: 5,
-    name: 'Football',
-    category: 'sports',
-    price: 65.00,
-    imageSrc: '@/assets/img/products/football.jpg',
-    imageAlt: 'Football',
-    inStock: true,
-    gradeLevel: ['basic', 'secondary']
-  },
-  {
-    id: 6,
-    name: 'Colored Pencils Set',
-    category: 'stationery',
-    price: 15.75,
-    imageSrc: '@/assets/img/products/colored-pencils.jpg',
-    imageAlt: 'Colored pencils',
-    inStock: true,
-    gradeLevel: ['nursery', 'basic']
-  },
-  {
-    id: 7,
-    name: 'Geometry Set',
-    category: 'stationery',
-    price: 12.99,
-    imageSrc: '@/assets/img/products/geometry-set.jpg',
-    imageAlt: 'Geometry set',
-    inStock: true,
-    gradeLevel: ['basic', 'secondary']
-  },
-  {
-    id: 8,
-    name: 'Backpack',
-    category: 'uniforms',
-    price: 85.00,
-    imageSrc: '@/assets/img/products/backpack.jpg',
-    imageAlt: 'School backpack',
-    inStock: true,
-    gradeLevel: ['basic', 'secondary', 'tertiary']
-  },
-  {
-    id: 9,
-    name: 'English Literature Textbook',
-    category: 'textbooks',
-    price: 38.75,
-    imageSrc: '@/assets/img/products/english-textbook.jpg',
-    imageAlt: 'English literature textbook',
-    inStock: true,
-    gradeLevel: ['secondary']
-  }
-]);
+const {products, categories} = defineProps({
+    products: Array,
+    categories: Array,
+    services: Array,
+});
 
-const categories = ref([
-  { id: 'stationery', name: 'Stationery', count: 24 },
-  { id: 'textbooks', name: 'Textbooks', count: 18 },
-  { id: 'electronics', name: 'Electronics', count: 12 },
-  { id: 'uniforms', name: 'Uniforms', count: 8 },
-  { id: 'sports', name: 'Sports Equipment', count: 15 },
-]);
+
 
 const gradeLevels = ref([
   { id: 'nursery', name: 'Nursery' },
@@ -535,33 +446,45 @@ const selectedGradeLevels = ref([]);
 const selectedPriceRange = ref('all');
 const sortBy = ref('featured');
 
+
+
+const suppliesCategories = computed(() => { 
+  return categories.filter(category => category.service_id === 2);
+});
+
+console.log(suppliesCategories.value)
+console.log(categories.filter(cat=>cat.service_id==2))
 // Computed properties
 const filteredProducts = computed(() => {
-  return products.value.filter(product => {
+  return products.filter(product => {
     // Search filter
     const matchesSearch = searchQuery.value === '' || 
-                         product.name.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-                         product.category.toLowerCase().includes(searchQuery.value.toLowerCase());
+                         product?.name.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+                         product?.category.name.toLowerCase().includes(searchQuery.value.toLowerCase());
     
     // Category filter
     const matchesCategory = selectedCategory.value === 'all' || 
-                           product.category === selectedCategory.value;
-    
-    // Multiple categories filter
-    const matchesCategories = selectedCategories.value.length === 0 || 
-                             selectedCategories.value.includes(product.category);
+                           product?.category.id === selectedCategory.value;
+                           
+                           
+                           
+                           // Multiple categories filter
+                           const matchesCategories = selectedCategories.value.length === 0 || 
+                           selectedCategories.value.includes(product?.category.id
+                        
+                               );
     
     // Grade level filter
-    const matchesGrade = selectedGradeLevels.value.length === 0 || 
-                        product.gradeLevel.some(level => selectedGradeLevels.value.includes(level));
+    // const matchesGrade = selectedGradeLevels.value.length === 0 || 
+    //                     product.gradeLevel.some(level => selectedGradeLevels.value.includes(level));
     
     // Price range filter
     const matchesPrice = selectedPriceRange.value === 'all' || 
-                        (selectedPriceRange.value === '0-50' && product.price < 50) ||
-                        (selectedPriceRange.value === '50-200' && product.price >= 50 && product.price <= 200) ||
-                        (selectedPriceRange.value === '200+' && product.price > 200);
+                        (selectedPriceRange.value === '0-50' && product?.price < 50) ||
+                        (selectedPriceRange.value === '50-200' && product?.price >= 50 && product?.price <= 200) ||
+                        (selectedPriceRange.value === '200+' && product?.price > 200);
     
-    return matchesSearch && matchesCategory && matchesCategories && matchesGrade && matchesPrice;
+    return matchesSearch && matchesCategory && matchesCategories  && matchesPrice;
   });
 });
 

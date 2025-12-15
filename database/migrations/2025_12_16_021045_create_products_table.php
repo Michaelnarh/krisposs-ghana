@@ -21,11 +21,10 @@ return new class extends Migration
             $table->string('size')->nullable();
             $table->decimal('price', 10, 2);
             $table->string('image_url');
-            $table->string('category_id')->constrained("categories")->onDeleteCascade();
-            $table->string('service_id')->constrained("services")->onDeleteCascade();
+            $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
             $table->string('public_id');
             $table->timestamps();
-           
+   
         });
     }
 

@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('title');
             $table->string('message')->nullable();
             $table->string('quantity');
+            $table->string('contact');
+            $table->string('fullName');
             $table->string('service_id')->constrained("services")->onDeleteCascade();
             $table->string('product_id')->constrained("products")->onDeleteCascade();
             $table->timestamps();
