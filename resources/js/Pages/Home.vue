@@ -1,658 +1,663 @@
 <template>
-    <MainLayout title="Home">
-        <!-- Hero Section -->
-        <!-- <div class="relative bg-white overflow-hidden">
-      <div class="max-w-7xl mx-auto">
-        <div class="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
-          <svg
-            class="hidden lg:block absolute right-0 inset-y-0 h-full w-48 text-white transform translate-x-1/2"
-            fill="currentColor"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <polygon points="50,0 100,0 50,100 0,100" />
-          </svg>
+  <MainLayout title="Home">
+    <!-- HERO SLIDER -->
+    <div class="relative w-full">
+      <HeroSlider :slides="sliderItems" />
+    </div>
 
-          <div class="pt-10 sm:pt-16 lg:pt-8 lg:pb-14 lg:overflow-hidden">
-            <div class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
-              <div class="sm:text-center lg:text-left">
-                <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
-                  <span class="block">Your Trusted Partner in</span>
-                  <span class="block text-primary-600">Business Excellence</span>
-                </h1>
-                <p class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
-                  Providing comprehensive business consulting, quality school supplies, and reliable paralegal services in Ghana.
-                </p>
-                <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
-                  <div class="rounded-md shadow">
-                    <Link
-                      href="/contact"
-                      class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700 md:py-4 md:text-lg md:px-10"
-                    >
-                      Get Started
-                    </Link>
+    <!-- PARTNERS -->
+    <section class="py-12">
+      <h2 class="text-center text-xl md:text-2xl font-semibold mb-8 text-gray-800">
+        Over 10 strategic school partnerships across Ghana
+      </h2>
+      <div class="overflow-hidden">
+        <div class="flex gap-10 animate-scroll-x">
+          <img
+            v-for="(logo, index) in schoolLogos"
+            :key="index"
+            :src="logo"
+            class="h-24 object-contain"
+            alt="Partner School"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 md:px-8 lg:px-16 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Title -->
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Our Core Services
+          </h2>
+          <p class="text-gray-600 max-w-3xl mx-auto">
+            Comprehensive solutions for educational institutions and businesses across Ghana
+          </p>
+        </div>
+
+        <!-- Category A: School Supplies & Educational Materials -->
+        <div class="mb-20">
+          <div class="mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-primary-700 mb-2">
+              A. School Supplies & Educational Materials
+            </h3>
+            <p class="text-gray-600">
+              Complete range of quality educational materials and school essentials
+            </p>
+          </div>
+
+          <!-- Three Column Grid for Sub-categories -->
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Customized Books -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div class="h-64 overflow-hidden">
+                <!-- Image Slider for Customized Books -->
+                <div class="relative h-full">
+                  <div class="absolute inset-0 flex transition-transform duration-500" 
+                       :style="{ transform: `translateX(-${currentImageIndex.customBooks * 100}%)` }">
+                    <img v-for="(img, index) in categoryImages.customBooks" 
+                         :key="index"
+                         :src="img" 
+                         alt="Customized Books"
+                         class="w-full h-full object-cover flex-shrink-0">
                   </div>
-                  <div class="mt-3 sm:mt-0 sm:ml-3">
-                    <Link
-                      href="/about"
-                      class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-primary-700 bg-primary-100 hover:bg-primary-200 md:py-4 md:text-lg md:px-10"
-                    >
-                      Learn More
-                    </Link>
+                  <!-- Navigation dots -->
+                  <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button v-for="(_, index) in categoryImages.customBooks" 
+                            :key="index"
+                            @click="setImageIndex('customBooks', index)"
+                            class="w-2 h-2 rounded-full transition-all"
+                            :class="currentImageIndex.customBooks === index ? 'bg-blue-600 scale-125' : 'bg-white/70'">
+                    </button>
                   </div>
                 </div>
+              </div>
+              <div class="p-6">
+                <h4 class="text-xl font-semibold text-blue-600 mb-3">1. Customized Books</h4>
+                <p class="text-gray-700 mb-4">
+                  Tailored textbooks, exercise books, and educational materials designed specifically for your institution's curriculum.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                  <li class="flex items-center">
+                    <CheckIcon class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <span>Personalized covers and content</span>
+                  </li>
+                  <li class="flex items-center">
+                    <CheckIcon class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <span>Bulk order discounts</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- P.E. Kits -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div class="h-64 overflow-hidden">
+                <!-- Image Slider for P.E. Kits -->
+                <div class="relative h-full">
+                  <div class="absolute inset-0 flex transition-transform duration-500" 
+                       :style="{ transform: `translateX(-${currentImageIndex.peKits * 100}%)` }">
+                    <img v-for="(img, index) in categoryImages.peKits" 
+                         :key="index"
+                         :src="img" 
+                         alt="P.E. Kits"
+                         class="w-full h-full object-cover flex-shrink-0">
+                  </div>
+                  <!-- Navigation dots -->
+                  <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button v-for="(_, index) in categoryImages.peKits" 
+                            :key="index"
+                            @click="setImageIndex('peKits', index)"
+                            class="w-2 h-2 rounded-full transition-all"
+                            :class="currentImageIndex.peKits === index ? 'bg-blue-600 scale-125' : 'bg-white/70'">
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h4 class="text-xl font-semibold text-gray-900 mb-3">2. P.E. Kits</h4>
+                <p class="text-gray-700 mb-4">
+                  High-quality sports uniforms and athletic wear designed for comfort, durability, and school pride.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                  <li class="flex items-center">
+                    <CheckIcon class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <span>Custom designs and colors</span>
+                  </li>
+                  <li class="flex items-center">
+                    <CheckIcon class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <span>Breathable fabrics</span>
+                  </li>
+                  <li class="flex items-center">
+                    <CheckIcon class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <span>Team branding options</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- School Uniforms -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div class="h-64 overflow-hidden">
+                <!-- Image Slider for School Uniforms -->
+                <div class="relative h-full">
+                  <div class="absolute inset-0 flex transition-transform duration-500" 
+                       :style="{ transform: `translateX(-${currentImageIndex.schoolUniforms * 100}%)` }">
+                    <img v-for="(img, index) in categoryImages.schoolUniforms" 
+                         :key="index"
+                         :src="img" 
+                         alt="School Uniforms"
+                         class="w-full h-full object-cover flex-shrink-0">
+                  </div>
+                  <!-- Navigation dots -->
+                  <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button v-for="(_, index) in categoryImages.schoolUniforms" 
+                            :key="index"
+                            @click="setImageIndex('schoolUniforms', index)"
+                            class="w-2 h-2 rounded-full transition-all"
+                            :class="currentImageIndex.schoolUniforms === index ? 'bg-blue-600 scale-125' : 'bg-white/70'">
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h4 class="text-xl font-semibold text-gray-900 mb-3">3. School Uniforms</h4>
+                <p class="text-gray-700 mb-4">
+                  Professional, comfortable, and durable school uniforms that promote unity and discipline.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                  <li class="flex items-center">
+                    <CheckIcon class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <span>Premium quality fabrics</span>
+                  </li>
+                  <li class="flex items-center">
+                    <CheckIcon class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <span>Custom embroidery available</span>
+                  </li>
+                  <li class="flex items-center">
+                    <CheckIcon class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                    <span>Sizes for all age groups</span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-        <img
-          class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full"
-          src="/assets/img/hero-img.jpg"
-          alt="Krisposs Ghana Ltd team"
-        />
-      </div>
-    </div>  -->
 
-        <div class="px-8 mb-5">
-        <div class="relative h-[430px]">
-    <div class="absolute inset-0">
-        <img
-            class="w-full h-full object-cover rounded-2xl object-top"
-            src="@/assets/img/slider_welcome.png"
-            alt="School Supplies"
-            style="height: 430px"
-        />
-
-        <!-- DARK OVERLAY HERE -->
-        <div class="absolute inset-0 bg-black/50 rounded-2xl"></div>
-    </div>
-
-    <div
-        class="relative max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8"
-    >
-        <div class="max-w-3xl">
-            <h1
-                class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
-            >
-                Grow with Us
-            </h1>
-            <p class="mt-6 text-xl text-primary-100 max-w-3xl">
-            Empowering Businesses, Schools, and Individuals with Professional Solutions
-            </p>
-        </div>
-    </div>
-</div>
-
-    </div>
-        <section class="py-12">
-    <h2 class="text-center text-xl md:text-2xl font-semibold mb-8">
-        Over 10 strategic school partnerships across Ghana (and still counting)
-    </h2>
-    <div class="overflow-hidden relative">
-        <div class="flex gap-6 animate-scroll-x">
-            <img
-                src="@/assets/img/schools/Royal_Charisma.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-      
-            <img
-                src="@/assets/img/schools/St_Patrick_High_School.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-                        <img
-                src="@/assets/img/schools/Young_Executive_School.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-           
-            <img
-                src="@/assets/img/schools/Panel_Education.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-            <img
-                src="@/assets/img/schools/Golden_Spring_School.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-            <img
-                src="@/assets/img/schools/Continous_Praise.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-            <img
-                src="@/assets/img/schools/Abofu_Presby_School.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-
-            <!-- Add more images as needed -->
-                    <img
-                src="@/assets/img/schools/Royal_Charisma.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-      
-            <img
-                src="@/assets/img/schools/St_Patrick_High_School.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-                        <img
-                src="@/assets/img/schools/Young_Executive_School.png"
-                class="h-24 mx-6 object-contain"
-                alt="Partners"
-            />
-        </div>
-    </div>
-</section>
-
-        <!-- product list section -->
-      <section class="py-12 px-4 sm:px-6 lg:px-8 bg-white">
-    <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Row 1 -->
-            <div
-                class="rounded-2xl bg-[#FFE7C5] flex flex-col md:flex-row justify-between items-center p-6 lg:p-8"
-            >
-                <div class="flex-1 mb-6 md:mb-0 md:mr-6">
-                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">
-                        Customizable Books
-                    </h2>
-                    <p class="text-gray-700 mb-4">
-                        Tailored educational materials for your unique needs
-                    </p>
-                    <button
-                        class="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-green-700 transition-colors"
-                    >
-                        View product
-                        <ArrowRightIcon class="w-5 h-5" />
-                    </button>
-                </div>
-                <div class="flex-shrink-0">
-                    <img
-                        src="@/assets/img/img_02.png"
-                        alt="Customizable Books"
-                        class="w-40 md:w-48 lg:w-56 object-contain"
-                    />
-                </div>
-            </div>
-
-            <div
-                class="rounded-2xl bg-[#EEDCF5] flex flex-col md:flex-row justify-between items-center p-6 lg:p-8"
-            >
-                <div class="flex-1 mb-6 md:mb-0 md:mr-6">
-                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">
-                        Office and Stationary Supplies
-                    </h2>
-                    <p class="text-gray-700 mb-4">
-                        Quality office supplies for your business needs
-                    </p>
-                    <button
-                        class="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-green-700 transition-colors"
-                    >
-                        View products
-                        <ArrowRightIcon class="w-5 h-5" />
-                    </button>
-                </div>
-                <div class="flex-shrink-0">
-                    <img
-                        src="@/assets/img/stationery-notebooks-isolated-white_196038-1963.avif"
-                        alt="Office and Stationary Supplies"
-                        class="w-40 md:w-48 lg:w-56 object-contain"
-                    />
-                </div>
-            </div>
-
-            <!-- Row 2 -->
-            <div
-                class="rounded-2xl bg-[#D8F3D8] flex flex-col md:flex-row justify-between items-center p-6 lg:p-8"
-            >
-                <div class="flex-1 mb-6 md:mb-0 md:mr-6">
-                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">
-                        Track suit and Students Wears
-                    </h2>
-                    <p class="text-gray-700 mb-4">
-                        Quality student wears for schools and institutions
-                    </p>
-                    <button
-                        class="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-green-700 transition-colors"
-                    >
-                        View products
-                        <ArrowRightIcon class="w-5 h-5" />
-                    </button>
-                </div>
-                <div class="flex-shrink-0">
-                    <img
-                        src="@/assets/img/track_suite_wear.png"
-                        alt="Track suit and Students Wears"
-                        class="w-40 md:w-48 lg:w-56 object-contain"
-                    />
-                </div>
-            </div>
-
-            <div
-                class="rounded-2xl bg-[#D6EAF8] flex flex-col md:flex-row justify-between items-center p-6 lg:p-8"
-            >
-                <div class="flex-1 mb-6 md:mb-0 md:mr-6">
-                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">
-                        Business Consulting
-                    </h2>
-                    <p class="text-gray-700 mb-4">
-                        Professional consulting services to help grow your business
-                    </p>
-                    <button
-                        class="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-green-700 transition-colors"
-                    >
-                        View services
-                        <ArrowRightIcon class="w-5 h-5" />
-                    </button>
-                </div>
-                <div class="flex-shrink-0">
-                    <img
-                        src="@/assets/img/services/business_consulting/certificate_of_birth.jpg"
-                        alt="Business Consulting"
-                        class="w-40 md:w-48 lg:w-56 object-contain rounded-lg"
-                    />
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-        <!-- About Section -->
-  
-
-        <!-- Services Section -->
-        <div class="py-12 bg-gray-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="lg:text-center">
-                    <h2
-                        class="text-base text-primary-600 font-semibold tracking-wide uppercase"
-                    >
-                        Services
-                    </h2>
-                    <p
-                        class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl"
-                    >
-                        Our Comprehensive Solutions
-                    </p>
-                    <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
-                        We offer a wide range of services to meet your business
-                        and educational needs.
-                    </p>
-                </div>
-
-                <div class="mt-10">
-                    <div
-                        class="space-y-10 md:space-y-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-10"
-                    >
-                        <div
-                            class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
-                        >
-                            <div
-                                class="w-16 h-16 inline-flex items-center justify-center rounded-full bg-primary-100 text-primary-500 mb-4"
-                            >
-                                <svg
-                                    class="w-8 h-8"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                                    />
-                                </svg>
-                            </div>
-                            <h3 class="text-lg font-medium text-gray-900 mb-2">
-                                Business Consulting
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Strategic business solutions to help your
-                                organization grow and succeed in today's
-                                competitive market.
-                            </p>
-                            <Link
-                                :href="route('')"
-                                class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center"
-                            >
-                                Learn more
-                                <svg
-                                    class="w-4 h-4 ml-1"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M9 5l7 7-7 7"
-                                    />
-                                </svg>
-                            </Link>
-                        </div>
-
-                        <div
-                            class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
-                        >
-                            <div
-                                class="w-16 h-16 inline-flex items-center justify-center rounded-full bg-primary-100 text-primary-500 mb-4"
-                            >
-                                <svg
-                                    class="w-8 h-8"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                                    />
-                                </svg>
-                            </div>
-                            <h3 class="text-lg font-medium text-gray-900 mb-2">
-                                School Supplies
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                High-quality educational materials and supplies
-                                for schools, students, and educational
-                                institutions.
-                            </p>
-                            <Link
-                                :href="route('services.school-supplies')"
-                                class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center py-4"
-                            >
-                                View Catalog
-                                <svg
-                                    class="w-4 h-4 ml-1"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M9 5l7 7-7 7"
-                                    />
-                                </svg>
-                            </Link>
-                        </div>
-
-                        <div
-                            class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
-                        >
-                            <div
-                                class="w-16 h-16 inline-flex items-center justify-center rounded-full bg-primary-100 text-primary-500 mb-4"
-                            >
-                                <svg
-                                    class="w-8 h-8"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                    />
-                                </svg>
-                            </div>
-                            <h3 class="text-lg font-medium text-gray-900 mb-2">
-                                Paralegal Services
-                            </h3>
-                            <p class="text-gray-600 mb-4">
-                                Professional legal document preparation and
-                                support services for individuals and businesses.
-                            </p>
-                            <Link
-                                :href="route('services.paralegal')"
-                                class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center py-4"
-                            >
-                                Get Started
-                                <svg
-                                    class="w-4 h-4 ml-1"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M9 5l7 7-7 7"
-                                    />
-                                </svg>
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Message from the CEO -->
-
-        <section class="bg-white py-16">
-            <div
-                class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center"
-            >
-                <!-- Text Content -->
-                <div>
-                    <p class="text-primary-600 font-medium mb-2">
-                        Message from the CEO
-                    </p>
-                    <h2
-                        class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6"
-                    >
-                        Welcome to Krisposs Ghana
-                    </h2>
-                    <div class="space-y-5 text-gray-600 leading-relaxed">
-                        <p>
-                            Thank you for showing interest in Krisposs Ghana,
-                            where our commitment to business excellence meets
-                            the vibrant spirit of Ghana. As the CEO, I am
-                            honoured to address you on our digital platform and
-                            share the values that drive our company forward.
-                        </p>
-
-                        <p>
-                            At Krisposs Ghana, our mission is clear: To provide
-                            quality business solutions at affordable prices to
-                            enhance the quality of health of our people. Our
-                            journey has been marked by significant milestones,
-                            positioning us as a leader in the pharmaceutical
-                            industry. Yet, our true measure of success lies in
-                            our positive impact on the health and well-being of
-                            individuals, communities nationwide, and beyond.
-                        </p>
-
-                        <p>
-                            More than a pharmaceutical company, we are a
-                            community dedicated to the health and prosperity of
-                            our people. In addition to our healthcare
-                            commitment, Unicom Chemist emphasises Corporate
-                            Social Responsibility (CSR). We believe in giving
-                            back to the communities that sustain us, aiming to
-                            create a lasting, valuable contribution to the
-                            well-being of the people of Ghana.
-                        </p>
-
-                        <p>
-                            As we look ahead, I implore you to explore our
-                            website and discover the diverse range of products
-                            and services delivered by our highly trained team
-                            that embody our commitment to quality healthcare you
-                            can trust.
-                        </p>
-
-                        <p>
-                            Thank you for being a part of the Unicom Chemist
-                            journey!
-                        </p>
-                    </div>
-                </div>
-
-                <!-- CEO Image -->
-                <div class="flex justify-center">
-                    <img
-                        src="@/assets/img/team/sir_emma.jpg"
-                        alt="CEO of Krisposs Ghana"
-                        class="rounded-xl shadow-lg w-full max-w-md object-cover"
-                    />
-                </div>
-            </div>
-        </section>
-
-        <!-- Testimonials -->
-        <div class="py-12 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="lg:text-center mb-12">
-                    <h2
-                        class="text-base text-primary-600 font-semibold tracking-wide uppercase"
-                    >
-                        Testimonials
-                    </h2>
-                    <p
-                        class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl"
-                    >
-                        What Our Clients Say
-                    </p>
-                </div>
-
-                <div
-                    class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
-                >
-                    <div
-                        v-for="(testimonial, index) in testimonials"
-                        :key="index"
-                        class="bg-gray-50 p-6 rounded-lg"
-                    >
-                        <div class="flex items-center mb-4">
-                            <div
-                                v-for="i in 5"
-                                :key="i"
-                                class="text-yellow-400"
-                            >
-                                <svg
-                                    class="w-5 h-5"
-                                    fill="currentColor"
-                                    viewBox="0 0 20 20"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
-                                    />
-                                </svg>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 mb-4">
-                            "{{ testimonial.quote }}"
-                        </p>
-                        <div class="flex items-center">
-                            <div
-                                class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-gray-600 font-bold"
-                            >
-                                {{ testimonial.initials }}
-                            </div>
-                            <div class="ml-4">
-                                <p class="text-gray-900 font-medium">
-                                    {{ testimonial.name }}
-                                </p>
-                                <p class="text-gray-600 text-sm">
-                                    {{ testimonial.position }}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- CTA Section -->
-        <div class="bg-primary-700">
-            <div
-                class="max-w-2xl mx-auto text-center py-16 px-4 sm:py-20 sm:px-6 lg:px-8"
-            >
-                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
-                    <span class="block">Ready to get started?</span>
-                    <span class="block">Contact us today.</span>
-                </h2>
-                <p class="mt-4 text-lg leading-6 text-primary-200">
-                    Let us help you achieve your business goals with our
-                    professional services.
+        <!-- Category B & C - Side by Side -->
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Category B: Business Consulting -->
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 shadow-lg">
+            <div class="flex items-start justify-between mb-6">
+              <div>
+                <h3 class="text-2xl font-bold text-blue-800 mb-2">
+                  B. Business Consulting
+                </h3>
+                <p class="text-blue-600 mb-4">
+                  Strategic guidance for business growth and development
                 </p>
-                <Link
-                    href="/contact"
-                    class="mt-8 w-full inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-primary-600 bg-white hover:bg-primary-50 sm:w-auto"
-                >
-                    Get in touch
-                </Link>
+              </div>
+              <div class="bg-blue-100 p-3 rounded-lg">
+                <ChartBarIcon class="w-8 h-8 text-blue-600" />
+              </div>
             </div>
+            
+            <!-- Business Consulting Image Slider -->
+            <div class="mb-6 rounded-xl overflow-hidden">
+              <div class="relative h-48">
+                <div class="absolute inset-0 flex transition-transform duration-500" 
+                     :style="{ transform: `translateX(-${currentImageIndex.businessConsulting * 100}%)` }">
+                  <img v-for="(img, index) in categoryImages.businessConsulting" 
+                       :key="index"
+                       :src="img" 
+                       alt="Business Consulting"
+                       class="w-full h-full object-cover flex-shrink-0">
+                </div>
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                  <button v-for="(_, index) in categoryImages.businessConsulting" 
+                          :key="index"
+                          @click="setImageIndex('businessConsulting', index)"
+                          class="w-2 h-2 rounded-full transition-all"
+                          :class="currentImageIndex.businessConsulting === index ? 'bg-blue-600 scale-125' : 'bg-white/70'">
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                  <BriefcaseIcon class="w-5 h-5 text-blue-600" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">Strategic Planning</h4>
+                  <p class="text-sm text-gray-700">Business development and growth strategies</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                  <CurrencyDollarIcon class="w-5 h-5 text-blue-600" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">Financial Advisory</h4>
+                  <p class="text-sm text-gray-700">Budgeting, funding, and financial management</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                  <UserGroupIcon class="w-5 h-5 text-blue-600" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">HR & Operations</h4>
+                  <p class="text-sm text-gray-700">Staffing, training, and operational efficiency</p>
+                </div>
+              </div>
+            </div>
+            
+            <button class="mt-6 w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition flex items-center justify-center">
+              Consult Now
+              <ArrowRightIcon class="w-5 h-5 ml-2" />
+            </button>
+          </div>
+
+          <!-- Category C: Paralegal Services -->
+          <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 shadow-lg">
+            <div class="flex items-start justify-between mb-6">
+              <div>
+                <h3 class="text-2xl font-bold text-purple-800 mb-2">
+                  C. Paralegal Services
+                </h3>
+                <p class="text-purple-600 mb-4">
+                  Professional legal support for businesses and individuals
+                </p>
+              </div>
+              <div class="bg-purple-100 p-3 rounded-lg">
+                <ScaleIcon class="w-8 h-8 text-purple-600" />
+              </div>
+            </div>
+            
+            <!-- Paralegal Services Image Slider -->
+            <div class="mb-6 rounded-xl overflow-hidden">
+              <div class="relative h-48">
+                <div class="absolute inset-0 flex transition-transform duration-500" 
+                     :style="{ transform: `translateX(-${currentImageIndex.paralegalServices * 100}%)` }">
+                  <img v-for="(img, index) in categoryImages.paralegalServices" 
+                       :key="index"
+                       :src="img" 
+                       alt="Paralegal Services"
+                       class="w-full h-full object-cover flex-shrink-0">
+                </div>
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                  <button v-for="(_, index) in categoryImages.paralegalServices" 
+                          :key="index"
+                          @click="setImageIndex('paralegalServices', index)"
+                          class="w-2 h-2 rounded-full transition-all"
+                          :class="currentImageIndex.paralegalServices === index ? 'bg-purple-600 scale-125' : 'bg-white/70'">
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="bg-purple-100 p-2 rounded-lg mr-3">
+                  <DocumentTextIcon class="w-5 h-5 text-purple-600" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">Document Preparation</h4>
+                  <p class="text-sm text-gray-700">Contracts, agreements, and legal documents</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-purple-100 p-2 rounded-lg mr-3">
+                  <BuildingLibraryIcon class="w-5 h-5 text-purple-600" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">Business Registration</h4>
+                  <p class="text-sm text-gray-700">Company setup and regulatory compliance</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-purple-100 p-2 rounded-lg mr-3">
+                  <ShieldCheckIcon class="w-5 h-5 text-purple-600" />
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900">Compliance Support</h4>
+                  <p class="text-sm text-gray-700">Legal compliance and regulatory guidance</p>
+                </div>
+              </div>
+            </div>
+            
+            <button class="mt-6 w-full bg-purple-600 text-white py-3 rounded-lg font-medium hover:bg-purple-700 transition flex items-center justify-center">
+              Get Legal Support
+              <ArrowRightIcon class="w-5 h-5 ml-2" />
+            </button>
+          </div>
         </div>
-    </MainLayout>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <div class="py-12 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="lg:text-center">
+          <h2 class="text-base text-primary-600 font-semibold tracking-wide uppercase">
+            Services
+          </h2>
+          <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            Our Comprehensive Solutions
+          </p>
+          <p class="mt-4 max-w-2xl text-xl text-gray-600 lg:mx-auto">
+            We offer a wide range of services to meet your business and educational needs.
+          </p>
+        </div>
+
+        <div class="mt-10">
+          <div class="space-y-10 md:space-y-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-10">
+            <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+              <div class="w-16 h-16 inline-flex items-center justify-center rounded-full bg-primary-100 text-primary-500 mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-medium text-gray-900 mb-2">
+                Business Consulting
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Strategic business solutions to help your organization grow and succeed in today's competitive market.
+              </p>
+              <Link :href="route('')" class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center">
+                Learn more
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+              <div class="w-16 h-16 inline-flex items-center justify-center rounded-full bg-primary-100 text-primary-500 mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-medium text-gray-900 mb-2">
+                School Supplies
+              </h3>
+              <p class="text-gray-700 mb-4">
+                High-quality educational materials and supplies for schools, students, and educational institutions.
+              </p>
+              <Link :href="route('services.school-supplies')" class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center">
+                View Catalog
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+              <div class="w-16 h-16 inline-flex items-center justify-center rounded-full bg-primary-100 text-primary-500 mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-medium text-gray-900 mb-2">
+                Paralegal Services
+              </h3>
+              <p class="text-gray-700 mb-4">
+                Professional legal document preparation and support services for individuals and businesses.
+              </p>
+              <Link :href="route('services.paralegal')" class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center">
+                Get Started
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message from the CEO -->
+    <section class="bg-white py-16">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
+        <!-- Text Content -->
+        <div>
+          <p class="text-primary-600 font-medium mb-2">
+            Message from the General Manager
+          </p>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-primary-900 mb-6">
+            Welcome to Krisposs Ghana
+          </h2>
+          <div class="space-y-5 text-gray-700 leading-relaxed">
+            <p>
+              Thank you for showing interest in Krisposs Ghana,
+              where our commitment to business excellence meets
+              the vibrant spirit of Ghana. As the General Manager, I am
+              honoured to address you on our digital platform and
+              share the values that drive our company forward.
+            </p>
+
+            <p>
+              At Krisposs Ghana, our mission is clear: To provide
+              quality business solutions at affordable prices to
+              enhance the quality of health of our people. Our
+              journey has been marked by significant milestones,
+              positioning us as a leader in the pharmaceutical
+              industry. Yet, our true measure of success lies in
+              our positive impact on the health and well-being of
+              individuals, communities nationwide, and beyond.
+            </p>
+
+            <p>
+              As we look ahead, I implore you to explore our
+              website and discover the diverse range of products
+              and services delivered by our highly trained team
+              that embody our commitment to quality and reliability.
+            </p>
+
+            <p>
+              Thank you for being a part of Krisposs Ghana Ltd!
+            </p>
+          </div>
+        </div>
+
+        <!-- General Manager Image -->
+        <div class="flex justify-center">
+          <img
+            src="@/assets/img/team/manager.jpg"
+            alt="General Manager of Krisposs Ghana"
+            class="rounded-xl shadow-lg w-full max-w-md object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-primary-700 py-16 text-center">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+        Ready to get started?
+      </h2>
+      <p class="mt-4 text-primary-100">
+        Let us help you achieve your business goals.
+      </p>
+      <Link
+        href="/contact"
+        class="inline-block mt-8 px-6 py-3 bg-white text-primary-700 font-medium rounded-md hover:bg-gray-100 transition"
+      >
+        Contact Us
+      </Link>
+    </section>
+  </MainLayout>
 </template>
 
 <script setup>
-import { ref } from "vue";
 import { Link } from "@inertiajs/vue3";
-import HeroSlider from "@/Components/HeroSlider.vue";
 import MainLayout from "@/Layouts/MainLayout.vue";
-// v1
-import { ArrowRightIcon } from "@heroicons/vue/solid";
+import HeroSlider from "@/Components/HeroSlider.vue";
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { 
+  ArrowRightIcon,
+  CheckIcon,
+  ChartBarIcon,
+  BriefcaseIcon,
+  CurrencyDollarIcon,
+  UserGroupIcon,
+  ScaleIcon,
+  DocumentTextIcon,
+  AcademicCapIcon as BuildingLibraryIcon,
+  ShieldCheckIcon
+} from '@heroicons/vue/outline'
 
-const testimonials = ref([
-    {
-        quote: "Krisposs Ghana Ltd has been instrumental in helping our business grow. Their consulting services provided us with the strategic direction we needed.",
-        name: "John Doe",
-        position: "CEO, ABC Company",
-        initials: "JD",
-    },
-    {
-        quote: "The school supplies we received were of exceptional quality and delivered on time. Highly recommended for educational institutions.",
-        name: "Jane Smith",
-        position: "Principal, Golden Spring School",
-        initials: "JS",
-    },
-    {
-        quote: "Professional and reliable paralegal services. They made the document preparation process smooth and stress-free.",
-        name: "Michael Brown",
-        position: "Head Teacher, Young Executive School",
-        initials: "MB",
-    },
-]);
+// HERO SLIDER IMAGES
+import slide1 from "@/assets/img/slider_welcome.png";
+import slide2 from "@/assets/img/slider-2.png";
+import slide3 from "@/assets/img/slider-3.png";
+import slide4 from "@/assets/img/slider-4.png";
 
+// SCHOOL LOGOS
+import school01 from "@/assets/img/schools/Abofu_Presby_School.png";
+import school02 from "@/assets/img/schools/Continous_Praise.png";
+import school03 from "@/assets/img/schools/Evergreenfield.png";
+import school04 from "@/assets/img/schools/Golden_Spring_School.png";
+import school05 from "@/assets/img/schools/Onua_Francis.png";
+import school06 from "@/assets/img/schools/Panel_Education.png";
+import school07 from "@/assets/img/schools/Republic_Academy.png";
+import school08 from "@/assets/img/schools/Royal_Charisma.png";
+import school09 from "@/assets/img/schools/St_Patrick_High_School.png";
+import school10 from "@/assets/img/schools/Westfield_Bridge_College.png";
+import school11 from "@/assets/img/schools/Young_Executive_School.png";
+
+// Import your images
+import customBook1 from '@/assets/img/services/school_supplies/books_bulk.png'
+import customBook2 from '@/assets/img/services/school_supplies/graph_books.jpg'
+import peKit1 from '@/assets/img/services/school_supplies/track_suite_wear.png'
+import uniform1 from '@/assets/img/services/school_supplies/track_suite.png'
+import uniform2 from '@/assets/img/services/school_supplies/clot.jpg'
+import uniform3 from '@/assets/img/services/school_supplies/jessy.jpg'
+import consulting1 from '@/assets/img/services/business_consulting/certificate_of_birth.jpg'
+import consulting2 from '@/assets/img/services/business_consulting/certificate_of_incoporation.png'
+import paralegal1 from '@/assets/img/services/paralegal/affidavits.jpg'
+import paralegal2 from '@/assets/img/services/paralegal/passport_web.webp'
+
+// Current image index for each slider
+const currentImageIndex = ref({
+  customBooks: 0,
+  peKits: 0,
+  schoolUniforms: 0,
+  businessConsulting: 0,
+  paralegalServices: 0
+})
+
+// Image arrays for each category
+const categoryImages = {
+  customBooks: [customBook1, customBook2],
+  peKits: [peKit1],
+  schoolUniforms: [uniform1, uniform2, uniform3],
+  businessConsulting: [consulting1, consulting2],
+  paralegalServices: [paralegal1, paralegal2]
+}
+
+// Auto-slide intervals for each category
+let intervals = {}
+
+const setImageIndex = (category, index) => {
+  currentImageIndex.value[category] = index
+}
+
+const startAutoSlide = (category, imageCount) => {
+  clearInterval(intervals[category])
+  if (imageCount > 1) {
+    intervals[category] = setInterval(() => {
+      currentImageIndex.value[category] = 
+        (currentImageIndex.value[category] + 1) % imageCount
+    }, 3000)
+  }
+}
+
+// Initialize auto-slide for all categories
+onMounted(() => {
+  Object.keys(categoryImages).forEach(category => {
+    startAutoSlide(category, categoryImages[category].length)
+  })
+})
+
+// Cleanup intervals
+onBeforeUnmount(() => {
+  Object.values(intervals).forEach(interval => {
+    clearInterval(interval)
+  })
+})
+
+// SLIDER DATA
 const sliderItems = [
-    {
-        image: "@/assets/img/slider-1.jpg",
-        title: "Your Trusted Partner in Business Excellence",
-        description:
-            "Providing comprehensive business consulting, quality school supplies, and reliable paralegal services in Ghana.",
-        primaryLink: { label: "Get Started", url: "/contact" },
-        secondaryLink: { label: "Learn More", url: "/about" },
-    },
-    {
-        image: "@/assets/img/slider-2.jpg",
-        title: "Empowering Your Growth",
-        description:
-            "We help institutions and businesses scale through innovative solutions and dedicated support.",
-        primaryLink: { label: "Contact Us", url: "/contact" },
-    },
+  {
+    image: slide1,
+    title: "Your Trusted Partner in Business Excellence",
+    description: "Providing consulting, quality school supplies, and paralegal services in Ghana.",
+    primaryLink: { label: "Get Started", url: "/contact" },
+    secondaryLink: { label: "Learn More", url: "/about" },
+  },
+  {
+    image: slide2,
+    title: "Empowering Your Growth",
+    description: "We help institutions and businesses scale through innovative solutions.",
+    primaryLink: { label: "Contact Us", url: "/contact" },
+  },
+  {
+    image: slide3,
+    title: "Empowering Your Growth",
+    description: "We help institutions and businesses scale through innovative solutions.",
+    primaryLink: { label: "Contact Us", url: "/contact" },
+  },
+  {
+    image: slide4,
+    title: "Transforming Education Together",
+    description: "We help institutions and businesses scale through innovative solutions.",
+    primaryLink: { label: "Contact Us", url: "/contact" },
+  },
+];
+
+// PARTNER LOGOS
+const schoolLogos = [
+  school01,
+  school02,
+  school03,
+  school04,
+  school05,
+  school06,
+  school07,
+  school08,
+  school09,
+  school10,
+  school11,
 ];
 </script>
+
+<style scoped>
+/* Custom styles for image sliders */
+img {
+  transition: transform 0.5s ease;
+}
+
+/* Scroll animation for partners */
+.animate-scroll-x {
+  animation: scroll-x 30s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+@keyframes scroll-x {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Ensure smooth image transitions */
+.absolute.inset-0.flex {
+  transition: transform 0.5s ease;
+}
+</style>
