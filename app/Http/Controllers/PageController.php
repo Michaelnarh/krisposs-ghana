@@ -45,7 +45,12 @@ class PageController extends Controller
     public function schoolSupplies()
     {
         return Inertia::render('Services/SchoolSupplies',[
-        'products' => Product::with('category', 'service')->get(),
+        'products' => Product::with('category', 'service') ->whereHas('category', function ($query) {
+            $query->whereHas('service', function ($q) {
+                $q->where('id', 2);
+            });
+        })
+        ->get(),
         'categories' => Category::all(),
         'services' => Service::all(),
         ]);

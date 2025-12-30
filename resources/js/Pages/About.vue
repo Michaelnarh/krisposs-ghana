@@ -5,7 +5,7 @@
         <BannerSection
             title="Our Story"
             description="Empowering businesses and individuals in Ghana through expert consulting, quality school supplies, and reliable paralegal services."
-            image="/assets/img/slider-1.jpg"
+            image="/assets/img/slider_welcome.png"
         />
 
         <!-- Our Story -->
@@ -141,9 +141,9 @@
                                 <p class="text-primary-600">
                                     {{ member.role }}
                                 </p>
-                                <p class="mt-3 text-base text-gray-500">
+                                <!-- <p class="mt-3 text-base text-gray-500">
                                     {{ member.bio }}
-                                </p>
+                                </p> -->
                                 <div class="mt-3 flex justify-center space-x-6">
                                     <a
                                         v-for="item in member.social"
@@ -330,9 +330,28 @@ const values = [
 ];
 
 const team = [
+      {
+        name: "Dennis Nartey",
+        role: "Executive Director",
+        bio: "Dennis Nartey is a paralegal consultant with over 10 years of experience in providing legal services to businesses and individuals.",
+        image: "/assets/img/team/team3.jpg",
+        icon: ScaleIcon,
+        social: [
+            {
+                name: "Twitter",
+                href: "#",
+                icon: TwitterIcon,
+            },
+            {
+                name: "LinkedIn",
+                href: "#",
+                icon: LinkedinIcon,
+            },
+        ],
+    },
     {
         name: "Emmnanuel Agmortey",
-        role: "CEO & Founder",
+        role: "General Manager",
         bio: "Emmnanuel Agmortey has over 15 years of experience in business consulting and has helped numerous companies achieve their strategic goals.",
         image: "/assets/img/team/sir_emma.jpg",
         icon: BriefcaseIcon,
@@ -351,7 +370,7 @@ const team = [
     },
     {
         name: "Mercy Koomson",
-        role: "Head of School Supplies",
+        role: "Procurement Manager",
         bio: "Mercy Koomson is passionate about education and has been instrumental in sourcing high-quality school supplies for institutions across Ghana.",
         image: "/assets/img/team/team4.jpg",
         icon: AcademicCapIcon,
@@ -368,11 +387,50 @@ const team = [
             },
         ],
     },
+  
     {
-        name: "Dennis Nartey",
-        role: "Lead Paralegal Consultant",
-        bio: "Dennis Nartey is a paralegal consultant with over 10 years of experience in providing legal services to businesses and individuals.",
-        image: "/assets/img/team/team3.jpg",
+        name: "Foster Kpovie",
+        role: "Head of Designs",
+        bio: "Foster Kpovie is an experienced graphic designer",
+        image: "/assets/img/team/blank.png",
+        icon: ScaleIcon,
+        social: [
+            {
+                name: "Twitter",
+                href: "#",
+                icon: TwitterIcon,
+            },
+            {
+                name: "LinkedIn",
+                href: "#",
+                icon: LinkedinIcon,
+            },
+        ],
+    },
+    {
+        name: "Nutifafa Avevor",
+        role: "Head Large Format Printing",
+        bio: "Foster Kpovie is an experienced graphic designer",
+        image: "/assets/img/team/blank.png",
+        icon: ScaleIcon,
+        social: [
+            {
+                name: "Twitter",
+                href: "#",
+                icon: TwitterIcon,
+            },
+            {
+                name: "LinkedIn",
+                href: "#",
+                icon: LinkedinIcon,
+            },
+        ],
+    },
+    {
+        name: "Michael Tetteh Narh",
+        role: "IT Manager",
+        bio: "Foster Kpovie is an experienced graphic designer",
+        image: "/assets/img/team/michael.jpg",
         icon: ScaleIcon,
         social: [
             {

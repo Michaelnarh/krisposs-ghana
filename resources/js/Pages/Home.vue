@@ -366,7 +366,7 @@
               <p class="text-gray-700 mb-4">
                 Strategic business solutions to help your organization grow and succeed in today's competitive market.
               </p>
-              <Link :href="route('')" class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center">
+              <Link :href="route('services.paralegal')" class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center">
                 Learn more
                 <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -593,28 +593,23 @@ onBeforeUnmount(() => {
 const sliderItems = [
   {
     image: slide1,
-    title: "Your Trusted Partner in Business Excellence",
-    description: "Providing consulting, quality school supplies, and paralegal services in Ghana.",
-    primaryLink: { label: "Get Started", url: "/contact" },
-    secondaryLink: { label: "Learn More", url: "/about" },
-  },
-  {
+    title: "Your Leading provider of School Supplies & Educational Materials ",
     image: slide2,
-    title: "Empowering Your Growth",
-    description: "We help institutions and businesses scale through innovative solutions.",
-    primaryLink: { label: "Contact Us", url: "/contact" },
+    title: "Empowering Your School's Growth",
+    description: "We provide your school with custom Books, P.Ek kits and School Uniforms",
+    primaryLink: { label: "School Supplies", url: "/school-supplies" },
   },
   {
     image: slide3,
-    title: "Empowering Your Growth",
+    title: "Empowering Your Business Growth through Business Consulting",
     description: "We help institutions and businesses scale through innovative solutions.",
-    primaryLink: { label: "Contact Us", url: "/contact" },
+    primaryLink: { label: "Get Legal Advice", url: "/business-consulting" },
   },
   {
     image: slide4,
-    title: "Transforming Education Together",
-    description: "We help institutions and businesses scale through innovative solutions.",
-    primaryLink: { label: "Contact Us", url: "/contact" },
+    title: "Paralegal Services",
+    description: "Professional legal support for businesses and individuals.",
+    primaryLink: { label: "Para-legal Service", url: "/paralegal-services" },
   },
 ];
 

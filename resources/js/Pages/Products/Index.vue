@@ -116,26 +116,24 @@
                     <InputLabel for="full_name" value="Full Name" />
                     <TextInput
                       id="full_name"
-                      v-model="form.full"
-                      type="number"
-                      min="1"
+                      v-model="form.full_name"
+                      type="text"
                       class="mt-1 block w-full"
                       required
                     />
-                    <InputError :message="form.errors.category_id" class="mt-2" />
+                    <InputError :message="form.errors.full_name" class="mt-2" />
                   </div>
 
                   <div>
-                    <InputLabel for="quantity" value="Quantity" />
+                    <InputLabel for="contact" value="Contact" />
                     <TextInput
-                      id="quantity"
-                      v-model="form.quantity"
-                      type="number"
-                      min="1"
+                      id="contact"
+                      v-model="form.contact"
+                      type="text"
                       class="mt-1 block w-full"
                       required
                     />
-                    <InputError :message="form.errors.quantity" class="mt-2" />
+                    <InputError :message="form.errors.contact" class="mt-2" />
                   </div>
                 </div>
 
