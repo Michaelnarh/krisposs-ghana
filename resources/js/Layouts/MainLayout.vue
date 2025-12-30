@@ -262,7 +262,7 @@
             </p>
            <div class="flex space-x-5">
   <!-- Facebook -->
-  <a href="https://web.facebook.com/photo/?fbid=1277771654351894&set=a.135687905226947" class="text-gray-400 hover:text-white transition-colors duration-200">
+  <a href="https://www.facebook.com/share/1Bph1N7t6M" class="text-gray-400 hover:text-white transition-colors duration-200">
     <span class="sr-only">Facebook</span>
     <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M22 12.07C22 6.49 17.52 2 12 2S2 6.49 2 12.07C2 17.1 5.66 21.23 10.44 22v-7.02H7.9v-2.91h2.54V9.8c0-2.53 1.5-3.92 3.8-3.92 1.1 0 2.25.2 2.25.2v2.48h-1.27c-1.25 0-1.64.78-1.64 1.57v1.89h2.78l-.44 2.91h-2.34V22C18.34 21.23 22 17.1 22 12.07z"/>
@@ -270,7 +270,7 @@
   </a>
 
   <!-- Instagram -->
-  <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
+  <a href="https://www.instagram.com/krisposs_ghana?igsh=MW55YmhkdGxoc3pieg==" class="text-gray-400 hover:text-white transition-colors duration-200">
     <span class="sr-only">Instagram</span>
     <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3.5A4.5 4.5 0 1016.5 12 4.5 4.5 0 0012 7.5zm0 7.3A2.8 2.8 0 1114.8 12 2.8 2.8 0 0112 14.8zm4.8-8.6a1.1 1.1 0 11-1.1 1.1 1.1 1.1 0 011.1-1.1z"/>
@@ -278,20 +278,20 @@
   </a>
 
   <!-- X (Twitter) -->
-  <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
+  <!-- <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
     <span class="sr-only">X (formerly Twitter)</span>
     <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M18.244 2H21.5l-7.39 8.45L22 22h-4.87l-5.27-6.44L6 22H2.74l7.73-8.83L2 2h4.87l4.8 5.89L18.244 2zM17.33 20h1.33L8.67 4h-1.3l10 16z"/>
     </svg>
-  </a>
+  </a> -->
 
   <!-- YouTube -->
-  <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
+  <!-- <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">
     <span class="sr-only">YouTube</span>
     <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M23.5 6.2s-.2-1.7-.8-2.5c-.8-.9-1.7-.9-2.2-1C17.8 2.3 12 2.3 12 2.3h-.1s-5.8 0-8.5.4c-.5.1-1.4.1-2.2 1C.7 4.5.5 6.2.5 6.2S0 8.1 0 10v1.9c0 1.9.5 3.8.5 3.8s.2 1.7.8 2.5c.8.9 1.8.9 2.2 1C6.2 19.7 12 19.7 12 19.7s5.8 0 8.5-.4c.5-.1 1.4-.1 2.2-1 .6-.8.8-2.5.8-2.5s.5-1.9.5-3.8V10c0-1.9-.5-3.8-.5-3.8zM9.7 14.8V8.8L15.5 12l-5.8 2.8z"/>
     </svg>
-  </a>
+  </a> -->
 </div>
 
           </div>
@@ -346,10 +346,13 @@
               <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Contact Info</h3>
               <ul class="mt-4 space-y-4">
                 <li class="flex items-start">
+                  <a href="https://maps.app.goo.gl/7EwNc1chb4b78EgC9" target="_blank">
                   <svg class="h-6 w-6 text-gray-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
+                  </a>
+
                   <span class="ml-3 text-base text-gray-400">
                     South West McCharthy – Tettegu 
 Weija-Gbawe Municipal, Accra-Ghana
