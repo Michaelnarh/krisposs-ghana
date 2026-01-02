@@ -1,8 +1,8 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
-import AdminLayout from '@/Layouts/AdminLayout.vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { format } from 'date-fns';
-import { PencilIcon, ArrowLeftIcon } from '@heroicons/vue/24/outline';
+import { PencilIcon, ArrowLeftIcon } from '@heroicons/vue/outline';
 
 const props = defineProps({
     news: {
@@ -19,7 +19,7 @@ const formatDate = (dateString) => {
 <template>
     <Head :title="news.title" />
 
-    <AdminLayout>
+    <AuthenticatedLayout>
         <div class="py-8">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-6">
@@ -157,5 +157,5 @@ const formatDate = (dateString) => {
                 </div>
             </div>
         </div>
-    </AdminLayout>
+    </AuthenticatedLayout>
 </template>

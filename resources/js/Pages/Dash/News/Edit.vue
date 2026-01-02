@@ -1,6 +1,6 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
-import AdminLayout from '@/Layouts/AdminLayout.vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import NewsForm from './Form.vue';
 
 defineProps({
@@ -14,7 +14,7 @@ defineProps({
 <template>
     <Head :title="`Edit: ${news.title}`" />
 
-    <AdminLayout>
+    <AuthenticatedLayout>
         <template #header>
             <div class="flex justify-between items-center">
                 <h2 class="text-xl font-semibold leading-tight text-gray-800">
@@ -30,5 +30,5 @@ defineProps({
                 </div>
             </div>
         </div>
-    </AdminLayout>
+    </AuthenticatedLayout>
 </template>

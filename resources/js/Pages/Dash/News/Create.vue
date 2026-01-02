@@ -1,13 +1,13 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
-import AdminLayout from '@/Layouts/AdminLayout.vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import NewsForm from './Form.vue';
 </script>
 
 <template>
     <Head title="Create News Article" />
 
-    <AdminLayout>
+    <AuthenticatedLayout>
         <template #header>
             <h2 class="text-xl font-semibold leading-tight text-gray-800">
                 Create News Article
@@ -21,5 +21,5 @@ import NewsForm from './Form.vue';
                 </div>
             </div>
         </div>
-    </AdminLayout>
+    </AuthenticatedLayout>
 </template>
