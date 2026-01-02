@@ -248,10 +248,10 @@
                                             >
                                                 <p>
                                                     Monday - Friday: 8:00 AM -
-                                                    5:00 PM
+                                                    7:00 PM
                                                 </p>
                                                 <p>
-                                                    Saturday: 9:00 AM - 1:00 PM
+                                                    Saturday: 9:00 AM - 6:00 PM
                                                 </p>
                                                 <p>Sunday: Closed</p>
                                             </div>
@@ -262,9 +262,9 @@
                                     <div
                                         class="h-full rounded-lg overflow-hidden bg-gray-200"
                                     >
-                                        <!-- Replace with your actual map embed code -->
+                                     
                                         <iframe
-                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.755056418365!2d-0.2015846847344335!3d5.603995995932471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9086b2e9351f%3A0x4e378f9aa5f8a1d9!2sAccra%2C%20Ghana!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus"
+                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.0983790896853!2d-0.311852225014895!3d5.55243219442797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdfbdea93fd5751%3A0x45bca47af0af79c1!2sKRISPOSS%20GHANA%20LTD!5e0!3m2!1sen!2sgh!4v1767176569420!5m2!1sen!2sgh" 
                                             width="100%"
                                             height="100%"
                                             style="border: 0"

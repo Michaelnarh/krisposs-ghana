@@ -4,7 +4,7 @@ import { router } from '@inertiajs/vue3';
 // Global application state
 export const appState = reactive({
     // Dark mode state
-    darkMode: localStorage.getItem('darkMode') === 'true' || 
+    darkMode: localStorage.getItem('darkMode') === 'false' || 
              (!('darkMode' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches),
     
     // Toggle dark mode
@@ -12,7 +12,7 @@ export const appState = reactive({
         this.darkMode = !this.darkMode;
         if (this.darkMode) {
             document.documentElement.classList.add('dark');
-            localStorage.setItem('darkMode', 'true');
+            localStorage.setItem('darkMode', 'false');
         } else {
             document.documentElement.classList.remove('dark');
             localStorage.setItem('darkMode', 'false');

@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Product;
-use App\Models\service;
+use App\Models\Service;
 
 class Category extends Model
 {
@@ -18,7 +18,7 @@ class Category extends Model
 
     public function service()
     {
-        return $this->belongsTo(service::class);
+        return $this->belongsTo(Service::class);
     }
     /** @use HasFactory<\Database\Factories\CategoryFactory> */
     use HasFactory;

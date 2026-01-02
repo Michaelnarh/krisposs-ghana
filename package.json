@@ -12,6 +12,7 @@
         "@inertiajs/progress": "^0.2.7",
         "@inertiajs/vue3": "^2.2.8",
         "@tailwindcss/aspect-ratio": "^0.4.2",
+        "date-fns": "^4.1.0",
         "vue": "^3.5.22",
         "vue-feather-icons": "^5.1.0",
         "ziggy-js": "^2.6.0"

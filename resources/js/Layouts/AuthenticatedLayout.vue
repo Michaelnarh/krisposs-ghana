@@ -63,6 +63,12 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Services
                                 </NavLink>
+                                <NavLink
+                                    :href="route('admin.news.index')"
+                                    :active="route().current('admin.news.index')"
+                                >
+                                    News
+                                </NavLink>
                             </div>
                         </div>
 

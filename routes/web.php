@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\RequestController;
+use App\Http\Controllers\Admin\NewsController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -21,6 +22,11 @@ Route::get('/busness-consultating', [PageController::class, 'businessConsultatin
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/terms', [PageController::class, 'terms'])->name('terms');
+
+// Public News Routes
+Route::get('/news', [NewsController::class, 'index'])->name('news.index');
+Route::get('/news/{news:slug}', [NewsController::class, 'show'])->name('news.show');
+
 
 // Auth routes
 Route::middleware(['auth'])->prefix('admin')->group(function () {
@@ -61,6 +67,14 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::get('/requests/{request}', [RequestController::class, 'show'])->name('requests.show');
     Route::put('/requests/{request}', [RequestController::class, 'update'])->name('requests.update');
     Route::delete('/requests/{request}', [RequestController::class, 'destroy'])->name('requests.destroy');
+
+   //separate news routes
+    Route::get('/news', [NewsController::class, 'index'])->name('admin.news.index');
+    Route::get('/news/{news}', [NewsController::class, 'show'])->name('admin.news.show');
+    Route::put('/news/{news}', [NewsController::class, 'update'])->name('admin.news.update');
+    Route::delete('/news/{news}', [NewsController::class, 'destroy'])->name('admin.news.destroy');
+    Route::post('/news', [NewsController::class, 'store'])->name('admin.news.store');
+
 
 });
 
