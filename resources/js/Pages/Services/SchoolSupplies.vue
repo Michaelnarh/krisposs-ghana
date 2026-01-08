@@ -262,28 +262,29 @@
               </div>
             </div>
 
-            <!-- Pagination (if needed) -->
-            <div v-if="sortedProducts.length > 9" class="mt-12 flex justify-center">
+            <div v-if="products.links.length > 3" class="mt-12 flex justify-center">
               <nav class="flex items-center space-x-2">
-                <button class="px-3 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
-                  Previous
-                </button>
-                <button class="px-3 py-2 rounded-lg bg-primary-600 text-white">
-                  1
-                </button>
-                <button class="px-3 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
-                  2
-                </button>
-                <button class="px-3 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
-                  3
-                </button>
-                <span class="px-3 py-2 text-gray-500">...</span>
-                <button class="px-3 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
-                  Next
-                </button>
+                <Link
+                  v-for="(link, index) in products.links"
+                  :key="index"
+                  :href="link.url"
+                  v-html="link.label"
+                  class="px-3 py-2 rounded-lg border"
+                  :class="{
+                    'bg-primary-600 text-white': link.active,
+                    'text-gray-700 hover:bg-gray-50': !link.active,
+                    'text-gray-400 cursor-not-allowed': !link.url
+                  }"
+                  v-if="link.url"
+                />
+
+                <span
+                  v-else
+                  class="px-3 py-2 text-gray-400"
+                  v-html="link.label"
+                />
               </nav>
             </div>
-
             <!-- Mobile filter dialog -->
             <div class="fixed inset-0 flex z-50 lg:hidden" v-show="mobileFiltersOpen">
               <div class="fixed inset-0 bg-black bg-opacity-50 transition-opacity" @click="mobileFiltersOpen = false"></div>
@@ -589,7 +590,7 @@
               >
                 Cancel
               </button>
-              <PrimaryButton 
+              <PrimaryButton               
                 type="submit" 
                 :disabled="form.processing"
                 class="px-6 py-3 text-base font-medium"
@@ -624,7 +625,7 @@ import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import InputError from '@/Components/InputError.vue';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, Link } from '@inertiajs/vue3';
 import { 
   SearchIcon, 
   XIcon, 
@@ -637,7 +638,7 @@ import {
 import MainLayout from '@/Layouts/MainLayout.vue';
 
 const { products, categories } = defineProps({
-  products: Array,
+  products: Object,
   categories: Array,
 });
 

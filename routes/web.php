@@ -44,34 +44,34 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::post('/products', [ProductController::class, 'store'])->name('products.store');
     Route::get('/products', [ProductController::class, 'index'])->name('products.index');
     Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
-    Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
+    Route::patch('/products/{product}', [ProductController::class, 'update'])->name('products.update');
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
 
     // Categories
     Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');
-    Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::patch('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
     // Services
     Route::post('/services', [ServiceController::class, 'store'])->name('services.store');
     Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
     Route::get('/services/{service}', [ServiceController::class, 'show'])->name('services.show');
-    Route::put('/services/{service}', [ServiceController::class, 'update'])->name('services.update');
+    Route::patch('/services/{service}', [ServiceController::class, 'update'])->name('services.update');
     Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->name('services.destroy');
 
     // Requests
     Route::post('/requests', [RequestController::class, 'store'])->name('requests.store');
     Route::get('/requests', [RequestController::class, 'index'])->name('requests.index');
     Route::get('/requests/{request}', [RequestController::class, 'show'])->name('requests.show');
-    Route::put('/requests/{request}', [RequestController::class, 'update'])->name('requests.update');
+    Route::patch('/requests/{request}', [RequestController::class, 'update'])->name('requests.update');
     Route::delete('/requests/{request}', [RequestController::class, 'destroy'])->name('requests.destroy');
 
    //separate news routes
     Route::get('/news', [NewsController::class, 'index'])->name('admin.news.index');
     Route::get('/news/{news}', [NewsController::class, 'show'])->name('admin.news.show');
-    Route::put('/news/{news}', [NewsController::class, 'update'])->name('admin.news.update');
+    Route::patch('/news/{news}', [NewsController::class, 'update'])->name('admin.news.update');
     Route::delete('/news/{news}', [NewsController::class, 'destroy'])->name('admin.news.destroy');
     Route::post('/news', [NewsController::class, 'store'])->name('admin.news.store');
 

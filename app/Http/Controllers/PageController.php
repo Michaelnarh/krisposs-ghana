@@ -50,7 +50,7 @@ class PageController extends Controller
                 $q->where('id', 2);
             });
         })
-        ->get(),
+        ->paginate(10),
         'categories' => Category::all(),
         'services' => Service::all(),
         ]);

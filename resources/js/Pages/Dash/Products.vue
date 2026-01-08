@@ -113,7 +113,7 @@ const submit = () => {
 
     if (isEditMode.value) {
         formData.append('_method', 'PATCH');
-        form.post(route('products.update', form.id), {
+        form.patch(route('products.update', form.id), {
             data: formData,
             preserveScroll: true,
             onSuccess: () => closeModal(),
@@ -287,10 +287,10 @@ const deleteProduct = (id) => {
                                             class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
                                         >
                                             <option value="">Select a brand (optional)</option>
-                                            <option>First Brand</option>
-                                            <option>Second Brand</option>
-                                            <option>Third Brand</option>
-                                            <option>Fourth Brand</option>
+                                            <option value="Addidas">Addidas</option>
+                                            <option value="Nike">Nike</option>
+                                            <option value="Adidas">Adidas</option>
+                                            <option value="Puma">Puma</option>
                                         </select>
                                         <InputError :message="form.errors.brand" class="mt-2" />
                                     </div>
